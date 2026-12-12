@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.index_document_request import IndexDocumentRequest
+    from ..models.vectordb_chunking_config import VectordbChunkingConfig
 
 
 T = TypeVar("T", bound="IndexDocumentsRequest")
@@ -19,13 +20,19 @@ T = TypeVar("T", bound="IndexDocumentsRequest")
 class IndexDocumentsRequest:
     """
     Attributes:
+        chunking (VectordbChunkingConfig | Unset):
         documents (list[IndexDocumentRequest] | Unset):
     """
 
+    chunking: VectordbChunkingConfig | Unset = UNSET
     documents: list[IndexDocumentRequest] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        chunking: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.chunking, Unset):
+            chunking = self.chunking.to_dict()
+
         documents: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.documents, Unset):
             documents = []
@@ -36,6 +43,8 @@ class IndexDocumentsRequest:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if chunking is not UNSET:
+            field_dict["chunking"] = chunking
         if documents is not UNSET:
             field_dict["documents"] = documents
 
@@ -44,8 +53,16 @@ class IndexDocumentsRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.index_document_request import IndexDocumentRequest
+        from ..models.vectordb_chunking_config import VectordbChunkingConfig
 
         d = dict(src_dict)
+        _chunking = d.pop("chunking", UNSET)
+        chunking: VectordbChunkingConfig | Unset
+        if isinstance(_chunking, Unset):
+            chunking = UNSET
+        else:
+            chunking = VectordbChunkingConfig.from_dict(_chunking)
+
         _documents = d.pop("documents", UNSET)
         documents: list[IndexDocumentRequest] | Unset = UNSET
         if _documents is not UNSET:
@@ -56,6 +73,7 @@ class IndexDocumentsRequest:
                 documents.append(documents_item)
 
         index_documents_request = cls(
+            chunking=chunking,
             documents=documents,
         )
 

@@ -50,7 +50,7 @@ def sync_detailed(
 ) -> Response[PublicEndpointsResponse]:
     """List public serving endpoints
 
-     Returns all publicly available model-serving endpoints and their token or audio-duration prices. No
+     Returns public model-serving endpoints, their prices and regions. Region is null if unspecified. No
     authentication required.
 
     Raises:
@@ -76,7 +76,7 @@ def sync(
 ) -> PublicEndpointsResponse | None:
     """List public serving endpoints
 
-     Returns all publicly available model-serving endpoints and their token or audio-duration prices. No
+     Returns public model-serving endpoints, their prices and regions. Region is null if unspecified. No
     authentication required.
 
     Raises:
@@ -98,7 +98,7 @@ async def asyncio_detailed(
 ) -> Response[PublicEndpointsResponse]:
     """List public serving endpoints
 
-     Returns all publicly available model-serving endpoints and their token or audio-duration prices. No
+     Returns public model-serving endpoints, their prices and regions. Region is null if unspecified. No
     authentication required.
 
     Raises:
@@ -122,7 +122,7 @@ async def asyncio(
 ) -> PublicEndpointsResponse | None:
     """List public serving endpoints
 
-     Returns all publicly available model-serving endpoints and their token or audio-duration prices. No
+     Returns public model-serving endpoints, their prices and regions. Region is null if unspecified. No
     authentication required.
 
     Raises:

@@ -16,6 +16,7 @@ def _get_kwargs(
     *,
     limit: int | Unset = UNSET,
     cursor: str | Unset = UNSET,
+    parent_document_id: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -23,6 +24,8 @@ def _get_kwargs(
     params["limit"] = limit
 
     params["cursor"] = cursor
+
+    params["parent_document_id"] = parent_document_id
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -83,15 +86,18 @@ def sync_detailed(
     client: AuthenticatedClient,
     limit: int | Unset = UNSET,
     cursor: str | Unset = UNSET,
+    parent_document_id: str | Unset = UNSET,
 ) -> Response[ErrorResponse | ListDocumentsResponse]:
     """List documents in a vector database
 
-     Returns documents stored in a vector database with optional pagination.
+     Returns documents stored in a vector database with optional pagination. Accepts a browser session or
+    a Bearer account or personal API key.
 
     Args:
         database_id (str):
         limit (int | Unset):
         cursor (str | Unset):
+        parent_document_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -105,6 +111,7 @@ def sync_detailed(
         database_id=database_id,
         limit=limit,
         cursor=cursor,
+        parent_document_id=parent_document_id,
     )
 
     response = client.get_httpx_client().request(
@@ -120,15 +127,18 @@ def sync(
     client: AuthenticatedClient,
     limit: int | Unset = UNSET,
     cursor: str | Unset = UNSET,
+    parent_document_id: str | Unset = UNSET,
 ) -> ErrorResponse | ListDocumentsResponse | None:
     """List documents in a vector database
 
-     Returns documents stored in a vector database with optional pagination.
+     Returns documents stored in a vector database with optional pagination. Accepts a browser session or
+    a Bearer account or personal API key.
 
     Args:
         database_id (str):
         limit (int | Unset):
         cursor (str | Unset):
+        parent_document_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -143,6 +153,7 @@ def sync(
         client=client,
         limit=limit,
         cursor=cursor,
+        parent_document_id=parent_document_id,
     ).parsed
 
 
@@ -152,15 +163,18 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     limit: int | Unset = UNSET,
     cursor: str | Unset = UNSET,
+    parent_document_id: str | Unset = UNSET,
 ) -> Response[ErrorResponse | ListDocumentsResponse]:
     """List documents in a vector database
 
-     Returns documents stored in a vector database with optional pagination.
+     Returns documents stored in a vector database with optional pagination. Accepts a browser session or
+    a Bearer account or personal API key.
 
     Args:
         database_id (str):
         limit (int | Unset):
         cursor (str | Unset):
+        parent_document_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -174,6 +188,7 @@ async def asyncio_detailed(
         database_id=database_id,
         limit=limit,
         cursor=cursor,
+        parent_document_id=parent_document_id,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -187,15 +202,18 @@ async def asyncio(
     client: AuthenticatedClient,
     limit: int | Unset = UNSET,
     cursor: str | Unset = UNSET,
+    parent_document_id: str | Unset = UNSET,
 ) -> ErrorResponse | ListDocumentsResponse | None:
     """List documents in a vector database
 
-     Returns documents stored in a vector database with optional pagination.
+     Returns documents stored in a vector database with optional pagination. Accepts a browser session or
+    a Bearer account or personal API key.
 
     Args:
         database_id (str):
         limit (int | Unset):
         cursor (str | Unset):
+        parent_document_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -211,5 +229,6 @@ async def asyncio(
             client=client,
             limit=limit,
             cursor=cursor,
+            parent_document_id=parent_document_id,
         )
     ).parsed

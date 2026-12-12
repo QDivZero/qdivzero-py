@@ -20,21 +20,27 @@ T = TypeVar("T", bound="ListedDocumentResponse")
 class ListedDocumentResponse:
     """
     Attributes:
+        chunk_index (int | Unset):
         content (str | Unset):
         id (str | Unset):
         metadata (ListedDocumentResponseMetadata | Unset):
+        parent_document_id (str | Unset):
         source (SearchHitSourceResponse | Unset):
         updated_at (str | Unset):
     """
 
+    chunk_index: int | Unset = UNSET
     content: str | Unset = UNSET
     id: str | Unset = UNSET
     metadata: ListedDocumentResponseMetadata | Unset = UNSET
+    parent_document_id: str | Unset = UNSET
     source: SearchHitSourceResponse | Unset = UNSET
     updated_at: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        chunk_index = self.chunk_index
+
         content = self.content
 
         id = self.id
@@ -42,6 +48,8 @@ class ListedDocumentResponse:
         metadata: dict[str, Any] | Unset = UNSET
         if not isinstance(self.metadata, Unset):
             metadata = self.metadata.to_dict()
+
+        parent_document_id = self.parent_document_id
 
         source: dict[str, Any] | Unset = UNSET
         if not isinstance(self.source, Unset):
@@ -52,12 +60,16 @@ class ListedDocumentResponse:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if chunk_index is not UNSET:
+            field_dict["chunk_index"] = chunk_index
         if content is not UNSET:
             field_dict["content"] = content
         if id is not UNSET:
             field_dict["id"] = id
         if metadata is not UNSET:
             field_dict["metadata"] = metadata
+        if parent_document_id is not UNSET:
+            field_dict["parent_document_id"] = parent_document_id
         if source is not UNSET:
             field_dict["source"] = source
         if updated_at is not UNSET:
@@ -71,6 +83,8 @@ class ListedDocumentResponse:
         from ..models.search_hit_source_response import SearchHitSourceResponse
 
         d = dict(src_dict)
+        chunk_index = d.pop("chunk_index", UNSET)
+
         content = d.pop("content", UNSET)
 
         id = d.pop("id", UNSET)
@@ -82,6 +96,8 @@ class ListedDocumentResponse:
         else:
             metadata = ListedDocumentResponseMetadata.from_dict(_metadata)
 
+        parent_document_id = d.pop("parent_document_id", UNSET)
+
         _source = d.pop("source", UNSET)
         source: SearchHitSourceResponse | Unset
         if isinstance(_source, Unset):
@@ -92,9 +108,11 @@ class ListedDocumentResponse:
         updated_at = d.pop("updated_at", UNSET)
 
         listed_document_response = cls(
+            chunk_index=chunk_index,
             content=content,
             id=id,
             metadata=metadata,
+            parent_document_id=parent_document_id,
             source=source,
             updated_at=updated_at,
         )

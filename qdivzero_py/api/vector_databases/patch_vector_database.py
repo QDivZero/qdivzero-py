@@ -88,7 +88,8 @@ def sync_detailed(
     """Update a vector database
 
      Updates the slug, name, description, or compatible embedding model of an existing vector database.
-    Changing models requires identical vectors for the text test.
+    Changing models requires identical vectors for the text test. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):
@@ -123,7 +124,8 @@ def sync(
     """Update a vector database
 
      Updates the slug, name, description, or compatible embedding model of an existing vector database.
-    Changing models requires identical vectors for the text test.
+    Changing models requires identical vectors for the text test. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):
@@ -153,7 +155,8 @@ async def asyncio_detailed(
     """Update a vector database
 
      Updates the slug, name, description, or compatible embedding model of an existing vector database.
-    Changing models requires identical vectors for the text test.
+    Changing models requires identical vectors for the text test. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):
@@ -186,7 +189,8 @@ async def asyncio(
     """Update a vector database
 
      Updates the slug, name, description, or compatible embedding model of an existing vector database.
-    Changing models requires identical vectors for the text test.
+    Changing models requires identical vectors for the text test. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):

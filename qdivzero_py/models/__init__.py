@@ -8,6 +8,7 @@ from .account_member_response import AccountMemberResponse
 from .account_membership_response import AccountMembershipResponse
 from .account_response import AccountResponse
 from .add_account_member_request import AddAccountMemberRequest
+from .api_key_description_request import ApiKeyDescriptionRequest
 from .api_key_list_response import ApiKeyListResponse
 from .api_key_response import ApiKeyResponse
 from .audio_speech_request import AudioSpeechRequest
@@ -17,14 +18,31 @@ from .begin_passkeylogin_response import BeginPasskeyloginResponse
 from .begin_totp_enrollment_response import BeginTotpEnrollmentResponse
 from .biomolecular_capabilities import BiomolecularCapabilities
 from .catalog_gpu_response import CatalogGPUResponse
+from .cell_gemma_assay_genes import CellGemmaAssayGenes
+from .cell_gemma_assay_request import CellGemmaAssayRequest
+from .cell_gemma_prediction_request import CellGemmaPredictionRequest
+from .cellgemma_assay import CellgemmaAssay
+from .cellgemma_catalog import CellgemmaCatalog
+from .cellgemma_control_input import CellgemmaControlInput
+from .cellgemma_control_input_expression import CellgemmaControlInputExpression
+from .cellgemma_control_option import CellgemmaControlOption
+from .cellgemma_deployment import CellgemmaDeployment
+from .cellgemma_experiment_option import CellgemmaExperimentOption
+from .cellgemma_gene_change import CellgemmaGeneChange
+from .cellgemma_gene_expression import CellgemmaGeneExpression
+from .cellgemma_perturbation import CellgemmaPerturbation
+from .cellgemma_prediction import CellgemmaPrediction
+from .cellgemma_preset import CellgemmaPreset
 from .change_password_request import ChangePasswordRequest
 from .chat_message_envelope import ChatMessageEnvelope
 from .chat_request_envelope import ChatRequestEnvelope
+from .chat_request_envelope_tools_item import ChatRequestEnvelopeToolsItem
 from .chat_tool_call_envelope import ChatToolCallEnvelope
 from .chat_tool_call_function_envelope import ChatToolCallFunctionEnvelope
 from .checkout_session_response import CheckoutSessionResponse
 from .confirm_totp_enrollment_request import ConfirmTotpEnrollmentRequest
 from .create_account_request import CreateAccountRequest
+from .create_api_key_request import CreateAPIKeyRequest
 from .create_checkout_session_request import CreateCheckoutSessionRequest
 from .create_firewall_request import CreateFirewallRequest
 from .create_firewall_rule_request import CreateFirewallRuleRequest
@@ -76,6 +94,9 @@ from .execution_forecast_input import ExecutionForecastInput
 from .execution_forecast_prediction import ExecutionForecastPrediction
 from .execution_forecast_request import ExecutionForecastRequest
 from .execution_forecast_response import ExecutionForecastResponse
+from .execution_motion_generation_request import ExecutionMotionGenerationRequest
+from .execution_motion_generation_request_constraints_item import ExecutionMotionGenerationRequestConstraintsItem
+from .execution_motion_generation_response import ExecutionMotionGenerationResponse
 from .execution_system_one_request import ExecutionSystemOneRequest
 from .execution_system_one_request_questions import ExecutionSystemOneRequestQuestions
 from .execution_system_one_request_state_type_1 import ExecutionSystemOneRequestStateType1
@@ -177,13 +198,16 @@ from .post_v1_audio_transcriptions_body import PostV1AudioTranscriptionsBody
 from .post_v1_audio_transcriptions_response_200 import PostV1AudioTranscriptionsResponse200
 from .post_v1_chat_completions_response_200 import PostV1ChatCompletionsResponse200
 from .post_v1_chat_completions_response_403 import PostV1ChatCompletionsResponse403
+from .post_v1_chat_completions_x_paranoid_mode import PostV1ChatCompletionsXParanoidMode
 from .post_v1_embeddings_response_200 import PostV1EmbeddingsResponse200
 from .post_v1_image_detections_body import PostV1ImageDetectionsBody
 from .post_v1_image_edits_body import PostV1ImageEditsBody
 from .post_v1_image_edits_response_200 import PostV1ImageEditsResponse200
 from .post_v1_image_generations_response_200 import PostV1ImageGenerationsResponse200
 from .post_v1_responses_compact_response_200 import PostV1ResponsesCompactResponse200
+from .post_v1_responses_compact_x_paranoid_mode import PostV1ResponsesCompactXParanoidMode
 from .post_v1_responses_response_200 import PostV1ResponsesResponse200
+from .post_v1_responses_x_paranoid_mode import PostV1ResponsesXParanoidMode
 from .post_v1_video_generations_files_body import PostV1VideoGenerationsFilesBody
 from .post_v1_video_generations_files_body_aspect_ratio import PostV1VideoGenerationsFilesBodyAspectRatio
 from .post_v1_video_generations_files_body_fps import PostV1VideoGenerationsFilesBodyFps
@@ -239,6 +263,7 @@ from .reset_password_request import ResetPasswordRequest
 from .reset_password_response import ResetPasswordResponse
 from .resource_metric_snapshot import ResourceMetricSnapshot
 from .resource_metrics_response import ResourceMetricsResponse
+from .response_200 import Response200
 from .responses_request_envelope import ResponsesRequestEnvelope
 from .responses_request_envelope_metadata import ResponsesRequestEnvelopeMetadata
 from .responses_request_envelope_reasoning import ResponsesRequestEnvelopeReasoning
@@ -266,6 +291,13 @@ from .service_biomolecular_job_result_metadata import ServiceBiomolecularJobResu
 from .service_biomolecular_options import ServiceBiomolecularOptions
 from .service_biomolecular_submit_request import ServiceBiomolecularSubmitRequest
 from .service_biomolecular_submit_request_input import ServiceBiomolecularSubmitRequestInput
+from .service_health_report import ServiceHealthReport
+from .service_health_report_services import ServiceHealthReportServices
+from .service_health_report_status import ServiceHealthReportStatus
+from .service_health_status import ServiceHealthStatus
+from .service_health_status_checks import ServiceHealthStatusChecks
+from .service_health_status_checks_additional_property import ServiceHealthStatusChecksAdditionalProperty
+from .service_health_status_status import ServiceHealthStatusStatus
 from .service_video_job_content_url import ServiceVideoJobContentURL
 from .service_video_job_result import ServiceVideoJobResult
 from .service_video_job_result_status import ServiceVideoJobResultStatus
@@ -317,6 +349,7 @@ from .variant import Variant
 from .variant_translation import VariantTranslation
 from .variant_with_relations import VariantWithRelations
 from .vector_database_response import VectorDatabaseResponse
+from .vectordb_chunking_config import VectordbChunkingConfig
 from .verify_email_response import VerifyEmailResponse
 from .video_jobs_list_response import VideoJobsListResponse
 from .view_element_request import ViewElementRequest
@@ -330,6 +363,7 @@ __all__ = (
     "AccountMembershipResponse",
     "AccountResponse",
     "AddAccountMemberRequest",
+    "ApiKeyDescriptionRequest",
     "ApiKeyListResponse",
     "ApiKeyResponse",
     "AudioSpeechRequest",
@@ -339,14 +373,31 @@ __all__ = (
     "BeginTotpEnrollmentResponse",
     "BiomolecularCapabilities",
     "CatalogGPUResponse",
+    "CellgemmaAssay",
+    "CellGemmaAssayGenes",
+    "CellGemmaAssayRequest",
+    "CellgemmaCatalog",
+    "CellgemmaControlInput",
+    "CellgemmaControlInputExpression",
+    "CellgemmaControlOption",
+    "CellgemmaDeployment",
+    "CellgemmaExperimentOption",
+    "CellgemmaGeneChange",
+    "CellgemmaGeneExpression",
+    "CellgemmaPerturbation",
+    "CellgemmaPrediction",
+    "CellGemmaPredictionRequest",
+    "CellgemmaPreset",
     "ChangePasswordRequest",
     "ChatMessageEnvelope",
     "ChatRequestEnvelope",
+    "ChatRequestEnvelopeToolsItem",
     "ChatToolCallEnvelope",
     "ChatToolCallFunctionEnvelope",
     "CheckoutSessionResponse",
     "ConfirmTotpEnrollmentRequest",
     "CreateAccountRequest",
+    "CreateAPIKeyRequest",
     "CreateCheckoutSessionRequest",
     "CreateFirewallRequest",
     "CreateFirewallRuleRequest",
@@ -398,6 +449,9 @@ __all__ = (
     "ExecutionForecastPrediction",
     "ExecutionForecastRequest",
     "ExecutionForecastResponse",
+    "ExecutionMotionGenerationRequest",
+    "ExecutionMotionGenerationRequestConstraintsItem",
+    "ExecutionMotionGenerationResponse",
     "ExecutionSystemOneRequest",
     "ExecutionSystemOneRequestQuestions",
     "ExecutionSystemOneRequestStateType1",
@@ -499,13 +553,16 @@ __all__ = (
     "PostV1AudioTranscriptionsResponse200",
     "PostV1ChatCompletionsResponse200",
     "PostV1ChatCompletionsResponse403",
+    "PostV1ChatCompletionsXParanoidMode",
     "PostV1EmbeddingsResponse200",
     "PostV1ImageDetectionsBody",
     "PostV1ImageEditsBody",
     "PostV1ImageEditsResponse200",
     "PostV1ImageGenerationsResponse200",
     "PostV1ResponsesCompactResponse200",
+    "PostV1ResponsesCompactXParanoidMode",
     "PostV1ResponsesResponse200",
+    "PostV1ResponsesXParanoidMode",
     "PostV1VideoGenerationsFilesBody",
     "PostV1VideoGenerationsFilesBodyAspectRatio",
     "PostV1VideoGenerationsFilesBodyFps",
@@ -561,6 +618,7 @@ __all__ = (
     "ResetPasswordResponse",
     "ResourceMetricSnapshot",
     "ResourceMetricsResponse",
+    "Response200",
     "ResponsesRequestEnvelope",
     "ResponsesRequestEnvelopeMetadata",
     "ResponsesRequestEnvelopeReasoning",
@@ -588,6 +646,13 @@ __all__ = (
     "ServiceBiomolecularOptions",
     "ServiceBiomolecularSubmitRequest",
     "ServiceBiomolecularSubmitRequestInput",
+    "ServiceHealthReport",
+    "ServiceHealthReportServices",
+    "ServiceHealthReportStatus",
+    "ServiceHealthStatus",
+    "ServiceHealthStatusChecks",
+    "ServiceHealthStatusChecksAdditionalProperty",
+    "ServiceHealthStatusStatus",
     "ServiceVideoJobContentURL",
     "ServiceVideoJobResult",
     "ServiceVideoJobResultStatus",
@@ -639,6 +704,7 @@ __all__ = (
     "VariantTranslation",
     "VariantWithRelations",
     "VectorDatabaseResponse",
+    "VectordbChunkingConfig",
     "VerifyEmailResponse",
     "VideoJobsListResponse",
     "ViewElementRequest",

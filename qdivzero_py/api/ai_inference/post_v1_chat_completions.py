@@ -9,14 +9,22 @@ from ...models.chat_request_envelope import ChatRequestEnvelope
 from ...models.error_response import ErrorResponse
 from ...models.post_v1_chat_completions_response_200 import PostV1ChatCompletionsResponse200
 from ...models.post_v1_chat_completions_response_403 import PostV1ChatCompletionsResponse403
-from ...types import Response
+from ...models.post_v1_chat_completions_x_paranoid_mode import PostV1ChatCompletionsXParanoidMode
+from ...types import Response, Unset
 
 
 def _get_kwargs(
     *,
     body: ChatRequestEnvelope,
+    x_paranoid: bool | Unset = False,
+    x_paranoid_mode: PostV1ChatCompletionsXParanoidMode | Unset = PostV1ChatCompletionsXParanoidMode.REDACTED,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+    if not isinstance(x_paranoid, Unset):
+        headers["x-paranoid"] = "true" if x_paranoid else "false"
+
+    if not isinstance(x_paranoid_mode, Unset):
+        headers["x-paranoid-mode"] = str(x_paranoid_mode)
 
     _kwargs: dict[str, Any] = {
         "method": "post",
@@ -54,10 +62,35 @@ def _parse_response(
 
         return response_403
 
+    if response.status_code == 413:
+        response_413 = ErrorResponse.from_dict(response.json())
+
+        return response_413
+
+    if response.status_code == 422:
+        response_422 = ErrorResponse.from_dict(response.json())
+
+        return response_422
+
+    if response.status_code == 429:
+        response_429 = ErrorResponse.from_dict(response.json())
+
+        return response_429
+
     if response.status_code == 502:
         response_502 = ErrorResponse.from_dict(response.json())
 
         return response_502
+
+    if response.status_code == 503:
+        response_503 = ErrorResponse.from_dict(response.json())
+
+        return response_503
+
+    if response.status_code == 504:
+        response_504 = ErrorResponse.from_dict(response.json())
+
+        return response_504
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -80,13 +113,20 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: ChatRequestEnvelope,
+    x_paranoid: bool | Unset = False,
+    x_paranoid_mode: PostV1ChatCompletionsXParanoidMode | Unset = PostV1ChatCompletionsXParanoidMode.REDACTED,
 ) -> Response[ErrorResponse | PostV1ChatCompletionsResponse200 | PostV1ChatCompletionsResponse403]:
     r"""OpenAI-compatible chat completions
 
      Executes a chat completion using a managed instance or public model. Accepts Bearer access tokens or
-    API keys. Supports streaming (SSE) when \"stream\": true.
+    API keys. Supports streaming (SSE) when \"stream\": true. User content can include file parts with
+    file.filename and base64 file.file_data. Accepts up to 10 documents and 50 MiB of decoded files per
+    request. Extracted document text is included in the model input.
 
     Args:
+        x_paranoid (bool | Unset):  Default: False.
+        x_paranoid_mode (PostV1ChatCompletionsXParanoidMode | Unset):  Default:
+            PostV1ChatCompletionsXParanoidMode.REDACTED.
         body (ChatRequestEnvelope):
 
     Raises:
@@ -99,6 +139,8 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        x_paranoid=x_paranoid,
+        x_paranoid_mode=x_paranoid_mode,
     )
 
     response = client.get_httpx_client().request(
@@ -112,13 +154,20 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: ChatRequestEnvelope,
+    x_paranoid: bool | Unset = False,
+    x_paranoid_mode: PostV1ChatCompletionsXParanoidMode | Unset = PostV1ChatCompletionsXParanoidMode.REDACTED,
 ) -> ErrorResponse | PostV1ChatCompletionsResponse200 | PostV1ChatCompletionsResponse403 | None:
     r"""OpenAI-compatible chat completions
 
      Executes a chat completion using a managed instance or public model. Accepts Bearer access tokens or
-    API keys. Supports streaming (SSE) when \"stream\": true.
+    API keys. Supports streaming (SSE) when \"stream\": true. User content can include file parts with
+    file.filename and base64 file.file_data. Accepts up to 10 documents and 50 MiB of decoded files per
+    request. Extracted document text is included in the model input.
 
     Args:
+        x_paranoid (bool | Unset):  Default: False.
+        x_paranoid_mode (PostV1ChatCompletionsXParanoidMode | Unset):  Default:
+            PostV1ChatCompletionsXParanoidMode.REDACTED.
         body (ChatRequestEnvelope):
 
     Raises:
@@ -132,6 +181,8 @@ def sync(
     return sync_detailed(
         client=client,
         body=body,
+        x_paranoid=x_paranoid,
+        x_paranoid_mode=x_paranoid_mode,
     ).parsed
 
 
@@ -139,13 +190,20 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: ChatRequestEnvelope,
+    x_paranoid: bool | Unset = False,
+    x_paranoid_mode: PostV1ChatCompletionsXParanoidMode | Unset = PostV1ChatCompletionsXParanoidMode.REDACTED,
 ) -> Response[ErrorResponse | PostV1ChatCompletionsResponse200 | PostV1ChatCompletionsResponse403]:
     r"""OpenAI-compatible chat completions
 
      Executes a chat completion using a managed instance or public model. Accepts Bearer access tokens or
-    API keys. Supports streaming (SSE) when \"stream\": true.
+    API keys. Supports streaming (SSE) when \"stream\": true. User content can include file parts with
+    file.filename and base64 file.file_data. Accepts up to 10 documents and 50 MiB of decoded files per
+    request. Extracted document text is included in the model input.
 
     Args:
+        x_paranoid (bool | Unset):  Default: False.
+        x_paranoid_mode (PostV1ChatCompletionsXParanoidMode | Unset):  Default:
+            PostV1ChatCompletionsXParanoidMode.REDACTED.
         body (ChatRequestEnvelope):
 
     Raises:
@@ -158,6 +216,8 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        x_paranoid=x_paranoid,
+        x_paranoid_mode=x_paranoid_mode,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -169,13 +229,20 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: ChatRequestEnvelope,
+    x_paranoid: bool | Unset = False,
+    x_paranoid_mode: PostV1ChatCompletionsXParanoidMode | Unset = PostV1ChatCompletionsXParanoidMode.REDACTED,
 ) -> ErrorResponse | PostV1ChatCompletionsResponse200 | PostV1ChatCompletionsResponse403 | None:
     r"""OpenAI-compatible chat completions
 
      Executes a chat completion using a managed instance or public model. Accepts Bearer access tokens or
-    API keys. Supports streaming (SSE) when \"stream\": true.
+    API keys. Supports streaming (SSE) when \"stream\": true. User content can include file parts with
+    file.filename and base64 file.file_data. Accepts up to 10 documents and 50 MiB of decoded files per
+    request. Extracted document text is included in the model input.
 
     Args:
+        x_paranoid (bool | Unset):  Default: False.
+        x_paranoid_mode (PostV1ChatCompletionsXParanoidMode | Unset):  Default:
+            PostV1ChatCompletionsXParanoidMode.REDACTED.
         body (ChatRequestEnvelope):
 
     Raises:
@@ -190,5 +257,7 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             body=body,
+            x_paranoid=x_paranoid,
+            x_paranoid_mode=x_paranoid_mode,
         )
     ).parsed

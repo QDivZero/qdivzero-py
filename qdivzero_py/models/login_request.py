@@ -18,12 +18,14 @@ class LoginRequest:
         email (str):
         password (str):
         cf_turnstile_response (str | Unset):
+        prefer_passkey (bool | Unset):
         totp_code (str | Unset):
     """
 
     email: str
     password: str
     cf_turnstile_response: str | Unset = UNSET
+    prefer_passkey: bool | Unset = UNSET
     totp_code: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -33,6 +35,8 @@ class LoginRequest:
         password = self.password
 
         cf_turnstile_response = self.cf_turnstile_response
+
+        prefer_passkey = self.prefer_passkey
 
         totp_code = self.totp_code
 
@@ -46,6 +50,8 @@ class LoginRequest:
         )
         if cf_turnstile_response is not UNSET:
             field_dict["cf_turnstile_response"] = cf_turnstile_response
+        if prefer_passkey is not UNSET:
+            field_dict["prefer_passkey"] = prefer_passkey
         if totp_code is not UNSET:
             field_dict["totp_code"] = totp_code
 
@@ -60,12 +66,15 @@ class LoginRequest:
 
         cf_turnstile_response = d.pop("cf_turnstile_response", UNSET)
 
+        prefer_passkey = d.pop("prefer_passkey", UNSET)
+
         totp_code = d.pop("totp_code", UNSET)
 
         login_request = cls(
             email=email,
             password=password,
             cf_turnstile_response=cf_turnstile_response,
+            prefer_passkey=prefer_passkey,
             totp_code=totp_code,
         )
 

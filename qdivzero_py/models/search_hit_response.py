@@ -20,21 +20,27 @@ T = TypeVar("T", bound="SearchHitResponse")
 class SearchHitResponse:
     """
     Attributes:
+        chunk_index (int | Unset):
         content (str | Unset):
         id (str | Unset):
         metadata (SearchHitResponseMetadata | Unset):
+        parent_document_id (str | Unset):
         score (float | Unset):
         source (SearchHitSourceResponse | Unset):
     """
 
+    chunk_index: int | Unset = UNSET
     content: str | Unset = UNSET
     id: str | Unset = UNSET
     metadata: SearchHitResponseMetadata | Unset = UNSET
+    parent_document_id: str | Unset = UNSET
     score: float | Unset = UNSET
     source: SearchHitSourceResponse | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        chunk_index = self.chunk_index
+
         content = self.content
 
         id = self.id
@@ -42,6 +48,8 @@ class SearchHitResponse:
         metadata: dict[str, Any] | Unset = UNSET
         if not isinstance(self.metadata, Unset):
             metadata = self.metadata.to_dict()
+
+        parent_document_id = self.parent_document_id
 
         score = self.score
 
@@ -52,12 +60,16 @@ class SearchHitResponse:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if chunk_index is not UNSET:
+            field_dict["chunk_index"] = chunk_index
         if content is not UNSET:
             field_dict["content"] = content
         if id is not UNSET:
             field_dict["id"] = id
         if metadata is not UNSET:
             field_dict["metadata"] = metadata
+        if parent_document_id is not UNSET:
+            field_dict["parent_document_id"] = parent_document_id
         if score is not UNSET:
             field_dict["score"] = score
         if source is not UNSET:
@@ -71,6 +83,8 @@ class SearchHitResponse:
         from ..models.search_hit_source_response import SearchHitSourceResponse
 
         d = dict(src_dict)
+        chunk_index = d.pop("chunk_index", UNSET)
+
         content = d.pop("content", UNSET)
 
         id = d.pop("id", UNSET)
@@ -82,6 +96,8 @@ class SearchHitResponse:
         else:
             metadata = SearchHitResponseMetadata.from_dict(_metadata)
 
+        parent_document_id = d.pop("parent_document_id", UNSET)
+
         score = d.pop("score", UNSET)
 
         _source = d.pop("source", UNSET)
@@ -92,9 +108,11 @@ class SearchHitResponse:
             source = SearchHitSourceResponse.from_dict(_source)
 
         search_hit_response = cls(
+            chunk_index=chunk_index,
             content=content,
             id=id,
             metadata=metadata,
+            parent_document_id=parent_document_id,
             score=score,
             source=source,
         )

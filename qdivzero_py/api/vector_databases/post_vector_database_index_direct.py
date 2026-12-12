@@ -82,7 +82,8 @@ def sync_detailed(
 ) -> Response[ErrorResponse | PostVectorDatabaseIndexDirectResponse200]:
     """Index documents directly
 
-     Indexes documents into a vector database synchronously.
+     Indexes documents into a vector database synchronously. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):
@@ -116,7 +117,8 @@ def sync(
 ) -> ErrorResponse | PostVectorDatabaseIndexDirectResponse200 | None:
     """Index documents directly
 
-     Indexes documents into a vector database synchronously.
+     Indexes documents into a vector database synchronously. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):
@@ -145,7 +147,8 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | PostVectorDatabaseIndexDirectResponse200]:
     """Index documents directly
 
-     Indexes documents into a vector database synchronously.
+     Indexes documents into a vector database synchronously. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):
@@ -177,7 +180,8 @@ async def asyncio(
 ) -> ErrorResponse | PostVectorDatabaseIndexDirectResponse200 | None:
     """Index documents directly
 
-     Indexes documents into a vector database synchronously.
+     Indexes documents into a vector database synchronously. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):

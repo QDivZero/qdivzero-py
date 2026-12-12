@@ -82,7 +82,8 @@ def sync_detailed(
 ) -> Response[ErrorResponse | SearchHitResponse]:
     """Recommend documents
 
-     Returns recommended documents for a recommend token.
+     Returns recommended documents for a recommend token. Accepts a browser session or a Bearer account
+    or personal API key.
 
     Args:
         database_id (str):
@@ -116,7 +117,8 @@ def sync(
 ) -> ErrorResponse | SearchHitResponse | None:
     """Recommend documents
 
-     Returns recommended documents for a recommend token.
+     Returns recommended documents for a recommend token. Accepts a browser session or a Bearer account
+    or personal API key.
 
     Args:
         database_id (str):
@@ -145,7 +147,8 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | SearchHitResponse]:
     """Recommend documents
 
-     Returns recommended documents for a recommend token.
+     Returns recommended documents for a recommend token. Accepts a browser session or a Bearer account
+    or personal API key.
 
     Args:
         database_id (str):
@@ -177,7 +180,8 @@ async def asyncio(
 ) -> ErrorResponse | SearchHitResponse | None:
     """Recommend documents
 
-     Returns recommended documents for a recommend token.
+     Returns recommended documents for a recommend token. Accepts a browser session or a Bearer account
+    or personal API key.
 
     Args:
         database_id (str):

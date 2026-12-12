@@ -82,7 +82,8 @@ def sync_detailed(
 ) -> Response[ErrorResponse | SearchHitResponse]:
     """Search a vector database
 
-     Searches a vector database by query text and/or image URL.
+     Searches a vector database by query text and/or image URL. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):
@@ -116,7 +117,8 @@ def sync(
 ) -> ErrorResponse | SearchHitResponse | None:
     """Search a vector database
 
-     Searches a vector database by query text and/or image URL.
+     Searches a vector database by query text and/or image URL. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):
@@ -145,7 +147,8 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | SearchHitResponse]:
     """Search a vector database
 
-     Searches a vector database by query text and/or image URL.
+     Searches a vector database by query text and/or image URL. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):
@@ -177,7 +180,8 @@ async def asyncio(
 ) -> ErrorResponse | SearchHitResponse | None:
     """Search a vector database
 
-     Searches a vector database by query text and/or image URL.
+     Searches a vector database by query text and/or image URL. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):

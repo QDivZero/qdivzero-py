@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.chat_message_envelope import ChatMessageEnvelope
+    from ..models.chat_request_envelope_tools_item import ChatRequestEnvelopeToolsItem
 
 
 T = TypeVar("T", bound="ChatRequestEnvelope")
@@ -27,6 +28,7 @@ class ChatRequestEnvelope:
         speaker (str | Unset):
         stream (bool | Unset):
         temperature (float | Unset):
+        tools (list[ChatRequestEnvelopeToolsItem] | Unset):
         top_p (float | Unset):
     """
 
@@ -38,6 +40,7 @@ class ChatRequestEnvelope:
     speaker: str | Unset = UNSET
     stream: bool | Unset = UNSET
     temperature: float | Unset = UNSET
+    tools: list[ChatRequestEnvelopeToolsItem] | Unset = UNSET
     top_p: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -65,6 +68,13 @@ class ChatRequestEnvelope:
 
         temperature = self.temperature
 
+        tools: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.tools, Unset):
+            tools = []
+            for tools_item_data in self.tools:
+                tools_item = tools_item_data.to_dict()
+                tools.append(tools_item)
+
         top_p = self.top_p
 
         field_dict: dict[str, Any] = {}
@@ -86,6 +96,8 @@ class ChatRequestEnvelope:
             field_dict["stream"] = stream
         if temperature is not UNSET:
             field_dict["temperature"] = temperature
+        if tools is not UNSET:
+            field_dict["tools"] = tools
         if top_p is not UNSET:
             field_dict["top_p"] = top_p
 
@@ -94,6 +106,7 @@ class ChatRequestEnvelope:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.chat_message_envelope import ChatMessageEnvelope
+        from ..models.chat_request_envelope_tools_item import ChatRequestEnvelopeToolsItem
 
         d = dict(src_dict)
         firewall = d.pop("firewall", UNSET)
@@ -119,6 +132,15 @@ class ChatRequestEnvelope:
 
         temperature = d.pop("temperature", UNSET)
 
+        _tools = d.pop("tools", UNSET)
+        tools: list[ChatRequestEnvelopeToolsItem] | Unset = UNSET
+        if _tools is not UNSET:
+            tools = []
+            for tools_item_data in _tools:
+                tools_item = ChatRequestEnvelopeToolsItem.from_dict(tools_item_data)
+
+                tools.append(tools_item)
+
         top_p = d.pop("top_p", UNSET)
 
         chat_request_envelope = cls(
@@ -130,6 +152,7 @@ class ChatRequestEnvelope:
             speaker=speaker,
             stream=stream,
             temperature=temperature,
+            tools=tools,
             top_p=top_p,
         )
 

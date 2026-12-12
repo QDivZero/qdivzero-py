@@ -16,17 +16,21 @@ class PublicEndpointPriceResponse:
     """
     Attributes:
         audio_per_hour_eur (float | Unset):
+        cached_input_per_million_eur (float | Unset):
         input_per_million_eur (float | Unset):
         output_per_million_eur (float | Unset):
     """
 
     audio_per_hour_eur: float | Unset = UNSET
+    cached_input_per_million_eur: float | Unset = UNSET
     input_per_million_eur: float | Unset = UNSET
     output_per_million_eur: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         audio_per_hour_eur = self.audio_per_hour_eur
+
+        cached_input_per_million_eur = self.cached_input_per_million_eur
 
         input_per_million_eur = self.input_per_million_eur
 
@@ -37,6 +41,8 @@ class PublicEndpointPriceResponse:
         field_dict.update({})
         if audio_per_hour_eur is not UNSET:
             field_dict["audio_per_hour_eur"] = audio_per_hour_eur
+        if cached_input_per_million_eur is not UNSET:
+            field_dict["cached_input_per_million_eur"] = cached_input_per_million_eur
         if input_per_million_eur is not UNSET:
             field_dict["input_per_million_eur"] = input_per_million_eur
         if output_per_million_eur is not UNSET:
@@ -49,12 +55,15 @@ class PublicEndpointPriceResponse:
         d = dict(src_dict)
         audio_per_hour_eur = d.pop("audio_per_hour_eur", UNSET)
 
+        cached_input_per_million_eur = d.pop("cached_input_per_million_eur", UNSET)
+
         input_per_million_eur = d.pop("input_per_million_eur", UNSET)
 
         output_per_million_eur = d.pop("output_per_million_eur", UNSET)
 
         public_endpoint_price_response = cls(
             audio_per_hour_eur=audio_per_hour_eur,
+            cached_input_per_million_eur=cached_input_per_million_eur,
             input_per_million_eur=input_per_million_eur,
             output_per_million_eur=output_per_million_eur,
         )

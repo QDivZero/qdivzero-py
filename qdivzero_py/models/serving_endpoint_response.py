@@ -29,8 +29,10 @@ class ServingEndpointResponse:
         name (str | Unset):
         providers (list[ServingProviderResponse] | Unset):
         public_audio_per_hour_eur (float | Unset):
+        public_cached_input_per_million_eur (float | Unset):
         public_input_per_million_eur (float | Unset):
         public_output_per_million_eur (float | Unset):
+        public_region (str | Unset):
         realtime_mode (str | Unset):
         realtime_profile (str | Unset):
         state (str | Unset):
@@ -53,8 +55,10 @@ class ServingEndpointResponse:
     name: str | Unset = UNSET
     providers: list[ServingProviderResponse] | Unset = UNSET
     public_audio_per_hour_eur: float | Unset = UNSET
+    public_cached_input_per_million_eur: float | Unset = UNSET
     public_input_per_million_eur: float | Unset = UNSET
     public_output_per_million_eur: float | Unset = UNSET
+    public_region: str | Unset = UNSET
     realtime_mode: str | Unset = UNSET
     realtime_profile: str | Unset = UNSET
     state: str | Unset = UNSET
@@ -94,9 +98,13 @@ class ServingEndpointResponse:
 
         public_audio_per_hour_eur = self.public_audio_per_hour_eur
 
+        public_cached_input_per_million_eur = self.public_cached_input_per_million_eur
+
         public_input_per_million_eur = self.public_input_per_million_eur
 
         public_output_per_million_eur = self.public_output_per_million_eur
+
+        public_region = self.public_region
 
         realtime_mode = self.realtime_mode
 
@@ -148,10 +156,14 @@ class ServingEndpointResponse:
             field_dict["providers"] = providers
         if public_audio_per_hour_eur is not UNSET:
             field_dict["public_audio_per_hour_eur"] = public_audio_per_hour_eur
+        if public_cached_input_per_million_eur is not UNSET:
+            field_dict["public_cached_input_per_million_eur"] = public_cached_input_per_million_eur
         if public_input_per_million_eur is not UNSET:
             field_dict["public_input_per_million_eur"] = public_input_per_million_eur
         if public_output_per_million_eur is not UNSET:
             field_dict["public_output_per_million_eur"] = public_output_per_million_eur
+        if public_region is not UNSET:
+            field_dict["public_region"] = public_region
         if realtime_mode is not UNSET:
             field_dict["realtime_mode"] = realtime_mode
         if realtime_profile is not UNSET:
@@ -208,9 +220,13 @@ class ServingEndpointResponse:
 
         public_audio_per_hour_eur = d.pop("public_audio_per_hour_eur", UNSET)
 
+        public_cached_input_per_million_eur = d.pop("public_cached_input_per_million_eur", UNSET)
+
         public_input_per_million_eur = d.pop("public_input_per_million_eur", UNSET)
 
         public_output_per_million_eur = d.pop("public_output_per_million_eur", UNSET)
+
+        public_region = d.pop("public_region", UNSET)
 
         realtime_mode = d.pop("realtime_mode", UNSET)
 
@@ -251,8 +267,10 @@ class ServingEndpointResponse:
             name=name,
             providers=providers,
             public_audio_per_hour_eur=public_audio_per_hour_eur,
+            public_cached_input_per_million_eur=public_cached_input_per_million_eur,
             public_input_per_million_eur=public_input_per_million_eur,
             public_output_per_million_eur=public_output_per_million_eur,
+            public_region=public_region,
             realtime_mode=realtime_mode,
             realtime_profile=realtime_profile,
             state=state,

@@ -77,7 +77,8 @@ def sync_detailed(
 ) -> Response[DeleteVectorDatabaseResponse200 | ErrorResponse]:
     """Delete a vector database
 
-     Removes a vector database owned by the authenticated account.
+     Removes a vector database owned by the authenticated account. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):
@@ -108,7 +109,8 @@ def sync(
 ) -> DeleteVectorDatabaseResponse200 | ErrorResponse | None:
     """Delete a vector database
 
-     Removes a vector database owned by the authenticated account.
+     Removes a vector database owned by the authenticated account. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):
@@ -134,7 +136,8 @@ async def asyncio_detailed(
 ) -> Response[DeleteVectorDatabaseResponse200 | ErrorResponse]:
     """Delete a vector database
 
-     Removes a vector database owned by the authenticated account.
+     Removes a vector database owned by the authenticated account. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):
@@ -163,7 +166,8 @@ async def asyncio(
 ) -> DeleteVectorDatabaseResponse200 | ErrorResponse | None:
     """Delete a vector database
 
-     Removes a vector database owned by the authenticated account.
+     Removes a vector database owned by the authenticated account. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):

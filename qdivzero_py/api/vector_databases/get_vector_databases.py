@@ -61,7 +61,8 @@ def sync_detailed(
 ) -> Response[ErrorResponse | VectorDatabaseResponse]:
     """List vector databases
 
-     Returns the vector databases owned by the authenticated account.
+     Returns the vector databases owned by the authenticated account. Accepts a browser session or a
+    Bearer account or personal API key.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -86,7 +87,8 @@ def sync(
 ) -> ErrorResponse | VectorDatabaseResponse | None:
     """List vector databases
 
-     Returns the vector databases owned by the authenticated account.
+     Returns the vector databases owned by the authenticated account. Accepts a browser session or a
+    Bearer account or personal API key.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -107,7 +109,8 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | VectorDatabaseResponse]:
     """List vector databases
 
-     Returns the vector databases owned by the authenticated account.
+     Returns the vector databases owned by the authenticated account. Accepts a browser session or a
+    Bearer account or personal API key.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -130,7 +133,8 @@ async def asyncio(
 ) -> ErrorResponse | VectorDatabaseResponse | None:
     """List vector databases
 
-     Returns the vector databases owned by the authenticated account.
+     Returns the vector databases owned by the authenticated account. Accepts a browser session or a
+    Bearer account or personal API key.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

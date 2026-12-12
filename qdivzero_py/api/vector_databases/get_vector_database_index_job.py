@@ -80,7 +80,8 @@ def sync_detailed(
 ) -> Response[ErrorResponse | IndexJobResponse]:
     """Get an index job
 
-     Returns the status of an asynchronous index job.
+     Returns the status of an asynchronous index job. Accepts a browser session or a Bearer account or
+    personal API key.
 
     Args:
         database_id (str):
@@ -114,7 +115,8 @@ def sync(
 ) -> ErrorResponse | IndexJobResponse | None:
     """Get an index job
 
-     Returns the status of an asynchronous index job.
+     Returns the status of an asynchronous index job. Accepts a browser session or a Bearer account or
+    personal API key.
 
     Args:
         database_id (str):
@@ -143,7 +145,8 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | IndexJobResponse]:
     """Get an index job
 
-     Returns the status of an asynchronous index job.
+     Returns the status of an asynchronous index job. Accepts a browser session or a Bearer account or
+    personal API key.
 
     Args:
         database_id (str):
@@ -175,7 +178,8 @@ async def asyncio(
 ) -> ErrorResponse | IndexJobResponse | None:
     """Get an index job
 
-     Returns the status of an asynchronous index job.
+     Returns the status of an asynchronous index job. Accepts a browser session or a Bearer account or
+    personal API key.
 
     Args:
         database_id (str):

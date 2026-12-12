@@ -21,10 +21,12 @@ class PublicEndpointResponse:
     Attributes:
         name (str | Unset):
         price (PublicEndpointPriceResponse | Unset):
+        region (str | Unset):
     """
 
     name: str | Unset = UNSET
     price: PublicEndpointPriceResponse | Unset = UNSET
+    region: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -34,6 +36,8 @@ class PublicEndpointResponse:
         if not isinstance(self.price, Unset):
             price = self.price.to_dict()
 
+        region = self.region
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -41,6 +45,8 @@ class PublicEndpointResponse:
             field_dict["name"] = name
         if price is not UNSET:
             field_dict["price"] = price
+        if region is not UNSET:
+            field_dict["region"] = region
 
         return field_dict
 
@@ -58,9 +64,12 @@ class PublicEndpointResponse:
         else:
             price = PublicEndpointPriceResponse.from_dict(_price)
 
+        region = d.pop("region", UNSET)
+
         public_endpoint_response = cls(
             name=name,
             price=price,
+            region=region,
         )
 
         public_endpoint_response.additional_properties = d

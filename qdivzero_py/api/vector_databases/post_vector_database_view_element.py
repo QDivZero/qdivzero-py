@@ -82,7 +82,8 @@ def sync_detailed(
 ) -> Response[ErrorResponse | PostVectorDatabaseViewElementResponse200]:
     """View an element
 
-     Records a view for a document and returns a recommend token.
+     Records a view for a document and returns a recommend token. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):
@@ -116,7 +117,8 @@ def sync(
 ) -> ErrorResponse | PostVectorDatabaseViewElementResponse200 | None:
     """View an element
 
-     Records a view for a document and returns a recommend token.
+     Records a view for a document and returns a recommend token. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):
@@ -145,7 +147,8 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | PostVectorDatabaseViewElementResponse200]:
     """View an element
 
-     Records a view for a document and returns a recommend token.
+     Records a view for a document and returns a recommend token. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):
@@ -177,7 +180,8 @@ async def asyncio(
 ) -> ErrorResponse | PostVectorDatabaseViewElementResponse200 | None:
     """View an element
 
-     Records a view for a document and returns a recommend token.
+     Records a view for a document and returns a recommend token. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         database_id (str):

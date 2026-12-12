@@ -77,7 +77,8 @@ def sync_detailed(
 ) -> Response[ErrorResponse | VectorDatabaseResponse]:
     """Get a vector database
 
-     Returns a single vector database owned by the authenticated account.
+     Returns a single vector database owned by the authenticated account. Accepts a browser session or a
+    Bearer account or personal API key.
 
     Args:
         database_id (str):
@@ -108,7 +109,8 @@ def sync(
 ) -> ErrorResponse | VectorDatabaseResponse | None:
     """Get a vector database
 
-     Returns a single vector database owned by the authenticated account.
+     Returns a single vector database owned by the authenticated account. Accepts a browser session or a
+    Bearer account or personal API key.
 
     Args:
         database_id (str):
@@ -134,7 +136,8 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | VectorDatabaseResponse]:
     """Get a vector database
 
-     Returns a single vector database owned by the authenticated account.
+     Returns a single vector database owned by the authenticated account. Accepts a browser session or a
+    Bearer account or personal API key.
 
     Args:
         database_id (str):
@@ -163,7 +166,8 @@ async def asyncio(
 ) -> ErrorResponse | VectorDatabaseResponse | None:
     """Get a vector database
 
-     Returns a single vector database owned by the authenticated account.
+     Returns a single vector database owned by the authenticated account. Accepts a browser session or a
+    Bearer account or personal API key.
 
     Args:
         database_id (str):

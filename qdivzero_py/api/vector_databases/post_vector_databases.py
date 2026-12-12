@@ -77,7 +77,8 @@ def sync_detailed(
 ) -> Response[ErrorResponse | VectorDatabaseResponse]:
     """Create a vector database
 
-     Creates a new vector database for the authenticated account.
+     Creates a new vector database for the authenticated account. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         body (CreateVectorDatabaseRequest):
@@ -108,7 +109,8 @@ def sync(
 ) -> ErrorResponse | VectorDatabaseResponse | None:
     """Create a vector database
 
-     Creates a new vector database for the authenticated account.
+     Creates a new vector database for the authenticated account. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         body (CreateVectorDatabaseRequest):
@@ -134,7 +136,8 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | VectorDatabaseResponse]:
     """Create a vector database
 
-     Creates a new vector database for the authenticated account.
+     Creates a new vector database for the authenticated account. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         body (CreateVectorDatabaseRequest):
@@ -163,7 +166,8 @@ async def asyncio(
 ) -> ErrorResponse | VectorDatabaseResponse | None:
     """Create a vector database
 
-     Creates a new vector database for the authenticated account.
+     Creates a new vector database for the authenticated account. Accepts a browser session or a Bearer
+    account or personal API key.
 
     Args:
         body (CreateVectorDatabaseRequest):

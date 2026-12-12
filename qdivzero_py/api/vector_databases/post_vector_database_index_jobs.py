@@ -82,7 +82,8 @@ def sync_detailed(
 ) -> Response[ErrorResponse | PostVectorDatabaseIndexJobsResponse202]:
     """Enqueue an index job
 
-     Enqueues documents for asynchronous indexing into a vector database.
+     Enqueues documents for asynchronous indexing into a vector database. Accepts a browser session or a
+    Bearer account or personal API key.
 
     Args:
         database_id (str):
@@ -116,7 +117,8 @@ def sync(
 ) -> ErrorResponse | PostVectorDatabaseIndexJobsResponse202 | None:
     """Enqueue an index job
 
-     Enqueues documents for asynchronous indexing into a vector database.
+     Enqueues documents for asynchronous indexing into a vector database. Accepts a browser session or a
+    Bearer account or personal API key.
 
     Args:
         database_id (str):
@@ -145,7 +147,8 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | PostVectorDatabaseIndexJobsResponse202]:
     """Enqueue an index job
 
-     Enqueues documents for asynchronous indexing into a vector database.
+     Enqueues documents for asynchronous indexing into a vector database. Accepts a browser session or a
+    Bearer account or personal API key.
 
     Args:
         database_id (str):
@@ -177,7 +180,8 @@ async def asyncio(
 ) -> ErrorResponse | PostVectorDatabaseIndexJobsResponse202 | None:
     """Enqueue an index job
 
-     Enqueues documents for asynchronous indexing into a vector database.
+     Enqueues documents for asynchronous indexing into a vector database. Accepts a browser session or a
+    Bearer account or personal API key.
 
     Args:
         database_id (str):

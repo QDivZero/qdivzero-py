@@ -16,15 +16,19 @@ class ApiKeyResponse:
     """
     Attributes:
         created_at (str | Unset):
+        description (str | Unset):
         id (str | Unset):
         key_prefix (str | Unset):
+        last_used_at (str | Unset):
         plaintext_key (str | Unset):
         revoked_at (str | Unset):
     """
 
     created_at: str | Unset = UNSET
+    description: str | Unset = UNSET
     id: str | Unset = UNSET
     key_prefix: str | Unset = UNSET
+    last_used_at: str | Unset = UNSET
     plaintext_key: str | Unset = UNSET
     revoked_at: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -32,9 +36,13 @@ class ApiKeyResponse:
     def to_dict(self) -> dict[str, Any]:
         created_at = self.created_at
 
+        description = self.description
+
         id = self.id
 
         key_prefix = self.key_prefix
+
+        last_used_at = self.last_used_at
 
         plaintext_key = self.plaintext_key
 
@@ -45,10 +53,14 @@ class ApiKeyResponse:
         field_dict.update({})
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
+        if description is not UNSET:
+            field_dict["description"] = description
         if id is not UNSET:
             field_dict["id"] = id
         if key_prefix is not UNSET:
             field_dict["key_prefix"] = key_prefix
+        if last_used_at is not UNSET:
+            field_dict["last_used_at"] = last_used_at
         if plaintext_key is not UNSET:
             field_dict["plaintext_key"] = plaintext_key
         if revoked_at is not UNSET:
@@ -61,9 +73,13 @@ class ApiKeyResponse:
         d = dict(src_dict)
         created_at = d.pop("created_at", UNSET)
 
+        description = d.pop("description", UNSET)
+
         id = d.pop("id", UNSET)
 
         key_prefix = d.pop("key_prefix", UNSET)
+
+        last_used_at = d.pop("last_used_at", UNSET)
 
         plaintext_key = d.pop("plaintext_key", UNSET)
 
@@ -71,8 +87,10 @@ class ApiKeyResponse:
 
         api_key_response = cls(
             created_at=created_at,
+            description=description,
             id=id,
             key_prefix=key_prefix,
+            last_used_at=last_used_at,
             plaintext_key=plaintext_key,
             revoked_at=revoked_at,
         )
