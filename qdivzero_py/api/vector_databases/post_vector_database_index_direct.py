@@ -8,14 +8,15 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
 from ...models.index_documents_request import IndexDocumentsRequest
+from ...models.post_vector_database_index_direct_files_body import PostVectorDatabaseIndexDirectFilesBody
 from ...models.post_vector_database_index_direct_response_200 import PostVectorDatabaseIndexDirectResponse200
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     database_id: str,
     *,
-    body: IndexDocumentsRequest,
+    body: IndexDocumentsRequest | PostVectorDatabaseIndexDirectFilesBody | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -26,9 +27,14 @@ def _get_kwargs(
         ),
     }
 
-    _kwargs["json"] = body.to_dict()
+    if isinstance(body, IndexDocumentsRequest):
+        _kwargs["json"] = body.to_dict()
 
-    headers["Content-Type"] = "application/json"
+        headers["Content-Type"] = "application/json"
+    if isinstance(body, PostVectorDatabaseIndexDirectFilesBody):
+        _kwargs["files"] = body.to_multipart()
+
+        headers["Content-Type"] = "multipart/form-data; boundary=+++"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -78,16 +84,18 @@ def sync_detailed(
     database_id: str,
     *,
     client: AuthenticatedClient,
-    body: IndexDocumentsRequest,
+    body: IndexDocumentsRequest | PostVectorDatabaseIndexDirectFilesBody | Unset = UNSET,
 ) -> Response[ErrorResponse | PostVectorDatabaseIndexDirectResponse200]:
     """Index documents directly
 
-     Indexes documents into a vector database synchronously. Accepts a browser session or a Bearer
-    account or personal API key.
+     Indexes documents into a vector database synchronously. Send JSON with content or file.filename and
+    base64 file.file_data, or send multipart/form-data with id and file fields. Accepts a browser
+    session or a Bearer account or personal API key.
 
     Args:
         database_id (str):
         body (IndexDocumentsRequest):
+        body (PostVectorDatabaseIndexDirectFilesBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -113,16 +121,18 @@ def sync(
     database_id: str,
     *,
     client: AuthenticatedClient,
-    body: IndexDocumentsRequest,
+    body: IndexDocumentsRequest | PostVectorDatabaseIndexDirectFilesBody | Unset = UNSET,
 ) -> ErrorResponse | PostVectorDatabaseIndexDirectResponse200 | None:
     """Index documents directly
 
-     Indexes documents into a vector database synchronously. Accepts a browser session or a Bearer
-    account or personal API key.
+     Indexes documents into a vector database synchronously. Send JSON with content or file.filename and
+    base64 file.file_data, or send multipart/form-data with id and file fields. Accepts a browser
+    session or a Bearer account or personal API key.
 
     Args:
         database_id (str):
         body (IndexDocumentsRequest):
+        body (PostVectorDatabaseIndexDirectFilesBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -143,16 +153,18 @@ async def asyncio_detailed(
     database_id: str,
     *,
     client: AuthenticatedClient,
-    body: IndexDocumentsRequest,
+    body: IndexDocumentsRequest | PostVectorDatabaseIndexDirectFilesBody | Unset = UNSET,
 ) -> Response[ErrorResponse | PostVectorDatabaseIndexDirectResponse200]:
     """Index documents directly
 
-     Indexes documents into a vector database synchronously. Accepts a browser session or a Bearer
-    account or personal API key.
+     Indexes documents into a vector database synchronously. Send JSON with content or file.filename and
+    base64 file.file_data, or send multipart/form-data with id and file fields. Accepts a browser
+    session or a Bearer account or personal API key.
 
     Args:
         database_id (str):
         body (IndexDocumentsRequest):
+        body (PostVectorDatabaseIndexDirectFilesBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -176,16 +188,18 @@ async def asyncio(
     database_id: str,
     *,
     client: AuthenticatedClient,
-    body: IndexDocumentsRequest,
+    body: IndexDocumentsRequest | PostVectorDatabaseIndexDirectFilesBody | Unset = UNSET,
 ) -> ErrorResponse | PostVectorDatabaseIndexDirectResponse200 | None:
     """Index documents directly
 
-     Indexes documents into a vector database synchronously. Accepts a browser session or a Bearer
-    account or personal API key.
+     Indexes documents into a vector database synchronously. Send JSON with content or file.filename and
+    base64 file.file_data, or send multipart/form-data with id and file fields. Accepts a browser
+    session or a Bearer account or personal API key.
 
     Args:
         database_id (str):
         body (IndexDocumentsRequest):
+        body (PostVectorDatabaseIndexDirectFilesBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

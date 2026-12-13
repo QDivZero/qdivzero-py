@@ -41,7 +41,8 @@ class PostV1VideoGenerationsFilesBody:
             images; aggregate references plus audio are limited to 64 MiB
         num_inference_steps (int | Unset): Inference steps Default: 50.
         seed (int | Unset): Random seed
-        short_edge (int | Unset): Output short edge; only valid with aspect_ratio=adaptive
+        short_edge (int | Unset): Output short edge for adaptive aspect ratio. H3 Lite accepts 480 or 768 with any
+            supported aspect ratio.
         task (PostV1VideoGenerationsFilesBodyTask | Unset): Generation task: t2va, fl2va, ref2va, t2v, or i2v Default:
             PostV1VideoGenerationsFilesBodyTask.T2VA.
         width (int | Unset): Output width; provide with height; may accompany a matching standard aspect_ratio

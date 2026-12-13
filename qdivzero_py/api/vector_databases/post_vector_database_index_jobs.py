@@ -8,14 +8,15 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
 from ...models.index_documents_request import IndexDocumentsRequest
+from ...models.post_vector_database_index_jobs_files_body import PostVectorDatabaseIndexJobsFilesBody
 from ...models.post_vector_database_index_jobs_response_202 import PostVectorDatabaseIndexJobsResponse202
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     database_id: str,
     *,
-    body: IndexDocumentsRequest,
+    body: IndexDocumentsRequest | PostVectorDatabaseIndexJobsFilesBody | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -26,9 +27,14 @@ def _get_kwargs(
         ),
     }
 
-    _kwargs["json"] = body.to_dict()
+    if isinstance(body, IndexDocumentsRequest):
+        _kwargs["json"] = body.to_dict()
 
-    headers["Content-Type"] = "application/json"
+        headers["Content-Type"] = "application/json"
+    if isinstance(body, PostVectorDatabaseIndexJobsFilesBody):
+        _kwargs["files"] = body.to_multipart()
+
+        headers["Content-Type"] = "multipart/form-data; boundary=+++"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -78,16 +84,18 @@ def sync_detailed(
     database_id: str,
     *,
     client: AuthenticatedClient,
-    body: IndexDocumentsRequest,
+    body: IndexDocumentsRequest | PostVectorDatabaseIndexJobsFilesBody | Unset = UNSET,
 ) -> Response[ErrorResponse | PostVectorDatabaseIndexJobsResponse202]:
     """Enqueue an index job
 
-     Enqueues documents for asynchronous indexing into a vector database. Accepts a browser session or a
-    Bearer account or personal API key.
+     Enqueues documents for asynchronous indexing into a vector database. Accepts inline JSON attachments
+    or multipart/form-data with id and file fields. Attached files are extracted before the indexing job
+    is queued.
 
     Args:
         database_id (str):
         body (IndexDocumentsRequest):
+        body (PostVectorDatabaseIndexJobsFilesBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -113,16 +121,18 @@ def sync(
     database_id: str,
     *,
     client: AuthenticatedClient,
-    body: IndexDocumentsRequest,
+    body: IndexDocumentsRequest | PostVectorDatabaseIndexJobsFilesBody | Unset = UNSET,
 ) -> ErrorResponse | PostVectorDatabaseIndexJobsResponse202 | None:
     """Enqueue an index job
 
-     Enqueues documents for asynchronous indexing into a vector database. Accepts a browser session or a
-    Bearer account or personal API key.
+     Enqueues documents for asynchronous indexing into a vector database. Accepts inline JSON attachments
+    or multipart/form-data with id and file fields. Attached files are extracted before the indexing job
+    is queued.
 
     Args:
         database_id (str):
         body (IndexDocumentsRequest):
+        body (PostVectorDatabaseIndexJobsFilesBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -143,16 +153,18 @@ async def asyncio_detailed(
     database_id: str,
     *,
     client: AuthenticatedClient,
-    body: IndexDocumentsRequest,
+    body: IndexDocumentsRequest | PostVectorDatabaseIndexJobsFilesBody | Unset = UNSET,
 ) -> Response[ErrorResponse | PostVectorDatabaseIndexJobsResponse202]:
     """Enqueue an index job
 
-     Enqueues documents for asynchronous indexing into a vector database. Accepts a browser session or a
-    Bearer account or personal API key.
+     Enqueues documents for asynchronous indexing into a vector database. Accepts inline JSON attachments
+    or multipart/form-data with id and file fields. Attached files are extracted before the indexing job
+    is queued.
 
     Args:
         database_id (str):
         body (IndexDocumentsRequest):
+        body (PostVectorDatabaseIndexJobsFilesBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -176,16 +188,18 @@ async def asyncio(
     database_id: str,
     *,
     client: AuthenticatedClient,
-    body: IndexDocumentsRequest,
+    body: IndexDocumentsRequest | PostVectorDatabaseIndexJobsFilesBody | Unset = UNSET,
 ) -> ErrorResponse | PostVectorDatabaseIndexJobsResponse202 | None:
     """Enqueue an index job
 
-     Enqueues documents for asynchronous indexing into a vector database. Accepts a browser session or a
-    Bearer account or personal API key.
+     Enqueues documents for asynchronous indexing into a vector database. Accepts inline JSON attachments
+    or multipart/form-data with id and file fields. Attached files are extracted before the indexing job
+    is queued.
 
     Args:
         database_id (str):
         body (IndexDocumentsRequest):
+        body (PostVectorDatabaseIndexJobsFilesBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

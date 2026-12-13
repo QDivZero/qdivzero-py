@@ -22,6 +22,7 @@ class ResponsesRequestEnvelope:
     """
     Attributes:
         context_management (list[ProtocolContextManagement] | Unset):
+        encryption (list[int] | Unset):
         input_ (list[int] | Unset):
         instructions (str | Unset):
         max_output_tokens (int | Unset):
@@ -33,11 +34,13 @@ class ResponsesRequestEnvelope:
         store (bool | Unset):
         stream (bool | Unset):
         thinking_token_budget (int | Unset):
+        tool_choice (list[int] | Unset):
         tools (list[int] | Unset):
         type_ (str | Unset):
     """
 
     context_management: list[ProtocolContextManagement] | Unset = UNSET
+    encryption: list[int] | Unset = UNSET
     input_: list[int] | Unset = UNSET
     instructions: str | Unset = UNSET
     max_output_tokens: int | Unset = UNSET
@@ -49,6 +52,7 @@ class ResponsesRequestEnvelope:
     store: bool | Unset = UNSET
     stream: bool | Unset = UNSET
     thinking_token_budget: int | Unset = UNSET
+    tool_choice: list[int] | Unset = UNSET
     tools: list[int] | Unset = UNSET
     type_: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -60,6 +64,10 @@ class ResponsesRequestEnvelope:
             for context_management_item_data in self.context_management:
                 context_management_item = context_management_item_data.to_dict()
                 context_management.append(context_management_item)
+
+        encryption: list[int] | Unset = UNSET
+        if not isinstance(self.encryption, Unset):
+            encryption = self.encryption
 
         input_: list[int] | Unset = UNSET
         if not isinstance(self.input_, Unset):
@@ -89,6 +97,10 @@ class ResponsesRequestEnvelope:
 
         thinking_token_budget = self.thinking_token_budget
 
+        tool_choice: list[int] | Unset = UNSET
+        if not isinstance(self.tool_choice, Unset):
+            tool_choice = self.tool_choice
+
         tools: list[int] | Unset = UNSET
         if not isinstance(self.tools, Unset):
             tools = self.tools
@@ -100,6 +112,8 @@ class ResponsesRequestEnvelope:
         field_dict.update({})
         if context_management is not UNSET:
             field_dict["context_management"] = context_management
+        if encryption is not UNSET:
+            field_dict["encryption"] = encryption
         if input_ is not UNSET:
             field_dict["input"] = input_
         if instructions is not UNSET:
@@ -122,6 +136,8 @@ class ResponsesRequestEnvelope:
             field_dict["stream"] = stream
         if thinking_token_budget is not UNSET:
             field_dict["thinking_token_budget"] = thinking_token_budget
+        if tool_choice is not UNSET:
+            field_dict["tool_choice"] = tool_choice
         if tools is not UNSET:
             field_dict["tools"] = tools
         if type_ is not UNSET:
@@ -144,6 +160,8 @@ class ResponsesRequestEnvelope:
                 context_management_item = ProtocolContextManagement.from_dict(context_management_item_data)
 
                 context_management.append(context_management_item)
+
+        encryption = cast(list[int], d.pop("encryption", UNSET))
 
         input_ = cast(list[int], d.pop("input", UNSET))
 
@@ -177,12 +195,15 @@ class ResponsesRequestEnvelope:
 
         thinking_token_budget = d.pop("thinking_token_budget", UNSET)
 
+        tool_choice = cast(list[int], d.pop("tool_choice", UNSET))
+
         tools = cast(list[int], d.pop("tools", UNSET))
 
         type_ = d.pop("type", UNSET)
 
         responses_request_envelope = cls(
             context_management=context_management,
+            encryption=encryption,
             input_=input_,
             instructions=instructions,
             max_output_tokens=max_output_tokens,
@@ -194,6 +215,7 @@ class ResponsesRequestEnvelope:
             store=store,
             stream=stream,
             thinking_token_budget=thinking_token_budget,
+            tool_choice=tool_choice,
             tools=tools,
             type_=type_,
         )

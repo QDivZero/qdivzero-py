@@ -9,6 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.image_price_tier_response import ImagePriceTierResponse
     from ..models.serving_provider_response import ServingProviderResponse
     from ..models.serving_target_response import ServingTargetResponse
 
@@ -30,11 +31,16 @@ class ServingEndpointResponse:
         providers (list[ServingProviderResponse] | Unset):
         public_audio_per_hour_eur (float | Unset):
         public_cached_input_per_million_eur (float | Unset):
+        public_execution_per_second_usd (float | Unset):
+        public_image_price_tiers_eur (list[ImagePriceTierResponse] | Unset):
         public_input_per_million_eur (float | Unset):
         public_output_per_million_eur (float | Unset):
         public_region (str | Unset):
+        public_video_480p_per_second_eur (float | Unset):
+        public_video_768p_per_second_eur (float | Unset):
         realtime_mode (str | Unset):
         realtime_profile (str | Unset):
+        reasoning_efforts (list[str] | Unset):
         state (str | Unset):
         supported_protocols (list[str] | Unset):
         supports_duplex (bool | Unset):
@@ -56,11 +62,16 @@ class ServingEndpointResponse:
     providers: list[ServingProviderResponse] | Unset = UNSET
     public_audio_per_hour_eur: float | Unset = UNSET
     public_cached_input_per_million_eur: float | Unset = UNSET
+    public_execution_per_second_usd: float | Unset = UNSET
+    public_image_price_tiers_eur: list[ImagePriceTierResponse] | Unset = UNSET
     public_input_per_million_eur: float | Unset = UNSET
     public_output_per_million_eur: float | Unset = UNSET
     public_region: str | Unset = UNSET
+    public_video_480p_per_second_eur: float | Unset = UNSET
+    public_video_768p_per_second_eur: float | Unset = UNSET
     realtime_mode: str | Unset = UNSET
     realtime_profile: str | Unset = UNSET
+    reasoning_efforts: list[str] | Unset = UNSET
     state: str | Unset = UNSET
     supported_protocols: list[str] | Unset = UNSET
     supports_duplex: bool | Unset = UNSET
@@ -100,15 +111,32 @@ class ServingEndpointResponse:
 
         public_cached_input_per_million_eur = self.public_cached_input_per_million_eur
 
+        public_execution_per_second_usd = self.public_execution_per_second_usd
+
+        public_image_price_tiers_eur: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.public_image_price_tiers_eur, Unset):
+            public_image_price_tiers_eur = []
+            for public_image_price_tiers_eur_item_data in self.public_image_price_tiers_eur:
+                public_image_price_tiers_eur_item = public_image_price_tiers_eur_item_data.to_dict()
+                public_image_price_tiers_eur.append(public_image_price_tiers_eur_item)
+
         public_input_per_million_eur = self.public_input_per_million_eur
 
         public_output_per_million_eur = self.public_output_per_million_eur
 
         public_region = self.public_region
 
+        public_video_480p_per_second_eur = self.public_video_480p_per_second_eur
+
+        public_video_768p_per_second_eur = self.public_video_768p_per_second_eur
+
         realtime_mode = self.realtime_mode
 
         realtime_profile = self.realtime_profile
+
+        reasoning_efforts: list[str] | Unset = UNSET
+        if not isinstance(self.reasoning_efforts, Unset):
+            reasoning_efforts = self.reasoning_efforts
 
         state = self.state
 
@@ -158,16 +186,26 @@ class ServingEndpointResponse:
             field_dict["public_audio_per_hour_eur"] = public_audio_per_hour_eur
         if public_cached_input_per_million_eur is not UNSET:
             field_dict["public_cached_input_per_million_eur"] = public_cached_input_per_million_eur
+        if public_execution_per_second_usd is not UNSET:
+            field_dict["public_execution_per_second_usd"] = public_execution_per_second_usd
+        if public_image_price_tiers_eur is not UNSET:
+            field_dict["public_image_price_tiers_eur"] = public_image_price_tiers_eur
         if public_input_per_million_eur is not UNSET:
             field_dict["public_input_per_million_eur"] = public_input_per_million_eur
         if public_output_per_million_eur is not UNSET:
             field_dict["public_output_per_million_eur"] = public_output_per_million_eur
         if public_region is not UNSET:
             field_dict["public_region"] = public_region
+        if public_video_480p_per_second_eur is not UNSET:
+            field_dict["public_video_480p_per_second_eur"] = public_video_480p_per_second_eur
+        if public_video_768p_per_second_eur is not UNSET:
+            field_dict["public_video_768p_per_second_eur"] = public_video_768p_per_second_eur
         if realtime_mode is not UNSET:
             field_dict["realtime_mode"] = realtime_mode
         if realtime_profile is not UNSET:
             field_dict["realtime_profile"] = realtime_profile
+        if reasoning_efforts is not UNSET:
+            field_dict["reasoning_efforts"] = reasoning_efforts
         if state is not UNSET:
             field_dict["state"] = state
         if supported_protocols is not UNSET:
@@ -191,6 +229,7 @@ class ServingEndpointResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.image_price_tier_response import ImagePriceTierResponse
         from ..models.serving_provider_response import ServingProviderResponse
         from ..models.serving_target_response import ServingTargetResponse
 
@@ -222,15 +261,34 @@ class ServingEndpointResponse:
 
         public_cached_input_per_million_eur = d.pop("public_cached_input_per_million_eur", UNSET)
 
+        public_execution_per_second_usd = d.pop("public_execution_per_second_usd", UNSET)
+
+        _public_image_price_tiers_eur = d.pop("public_image_price_tiers_eur", UNSET)
+        public_image_price_tiers_eur: list[ImagePriceTierResponse] | Unset = UNSET
+        if _public_image_price_tiers_eur is not UNSET:
+            public_image_price_tiers_eur = []
+            for public_image_price_tiers_eur_item_data in _public_image_price_tiers_eur:
+                public_image_price_tiers_eur_item = ImagePriceTierResponse.from_dict(
+                    public_image_price_tiers_eur_item_data
+                )
+
+                public_image_price_tiers_eur.append(public_image_price_tiers_eur_item)
+
         public_input_per_million_eur = d.pop("public_input_per_million_eur", UNSET)
 
         public_output_per_million_eur = d.pop("public_output_per_million_eur", UNSET)
 
         public_region = d.pop("public_region", UNSET)
 
+        public_video_480p_per_second_eur = d.pop("public_video_480p_per_second_eur", UNSET)
+
+        public_video_768p_per_second_eur = d.pop("public_video_768p_per_second_eur", UNSET)
+
         realtime_mode = d.pop("realtime_mode", UNSET)
 
         realtime_profile = d.pop("realtime_profile", UNSET)
+
+        reasoning_efforts = cast(list[str], d.pop("reasoning_efforts", UNSET))
 
         state = d.pop("state", UNSET)
 
@@ -268,11 +326,16 @@ class ServingEndpointResponse:
             providers=providers,
             public_audio_per_hour_eur=public_audio_per_hour_eur,
             public_cached_input_per_million_eur=public_cached_input_per_million_eur,
+            public_execution_per_second_usd=public_execution_per_second_usd,
+            public_image_price_tiers_eur=public_image_price_tiers_eur,
             public_input_per_million_eur=public_input_per_million_eur,
             public_output_per_million_eur=public_output_per_million_eur,
             public_region=public_region,
+            public_video_480p_per_second_eur=public_video_480p_per_second_eur,
+            public_video_768p_per_second_eur=public_video_768p_per_second_eur,
             realtime_mode=realtime_mode,
             realtime_profile=realtime_profile,
+            reasoning_efforts=reasoning_efforts,
             state=state,
             supported_protocols=supported_protocols,
             supports_duplex=supports_duplex,

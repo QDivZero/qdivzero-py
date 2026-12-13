@@ -115,7 +115,9 @@ def sync_detailed(
      Executes a Responses API request using a managed instance or public model. Accepts Bearer access
     tokens or API keys. Supports streaming (SSE) when \"stream\": true. User message content can include
     input_file parts with filename and base64 file_data. Accepts up to 10 documents and 50 MiB of
-    decoded files per request. Extracted document text is included in the model input.
+    decoded files per request. Extracted document text is included in the model input. The
+    image_generation tool accepts a separate image model, an optional size, and an action of auto,
+    generate, or edit. It returns an image_generation_call output item with a Base64 result.
 
     Args:
         x_paranoid (bool | Unset):  Default: False.
@@ -156,7 +158,9 @@ def sync(
      Executes a Responses API request using a managed instance or public model. Accepts Bearer access
     tokens or API keys. Supports streaming (SSE) when \"stream\": true. User message content can include
     input_file parts with filename and base64 file_data. Accepts up to 10 documents and 50 MiB of
-    decoded files per request. Extracted document text is included in the model input.
+    decoded files per request. Extracted document text is included in the model input. The
+    image_generation tool accepts a separate image model, an optional size, and an action of auto,
+    generate, or edit. It returns an image_generation_call output item with a Base64 result.
 
     Args:
         x_paranoid (bool | Unset):  Default: False.
@@ -192,7 +196,9 @@ async def asyncio_detailed(
      Executes a Responses API request using a managed instance or public model. Accepts Bearer access
     tokens or API keys. Supports streaming (SSE) when \"stream\": true. User message content can include
     input_file parts with filename and base64 file_data. Accepts up to 10 documents and 50 MiB of
-    decoded files per request. Extracted document text is included in the model input.
+    decoded files per request. Extracted document text is included in the model input. The
+    image_generation tool accepts a separate image model, an optional size, and an action of auto,
+    generate, or edit. It returns an image_generation_call output item with a Base64 result.
 
     Args:
         x_paranoid (bool | Unset):  Default: False.
@@ -231,7 +237,9 @@ async def asyncio(
      Executes a Responses API request using a managed instance or public model. Accepts Bearer access
     tokens or API keys. Supports streaming (SSE) when \"stream\": true. User message content can include
     input_file parts with filename and base64 file_data. Accepts up to 10 documents and 50 MiB of
-    decoded files per request. Extracted document text is included in the model input.
+    decoded files per request. Extracted document text is included in the model input. The
+    image_generation tool accepts a separate image model, an optional size, and an action of auto,
+    generate, or edit. It returns an image_generation_call output item with a Base64 result.
 
     Args:
         x_paranoid (bool | Unset):  Default: False.

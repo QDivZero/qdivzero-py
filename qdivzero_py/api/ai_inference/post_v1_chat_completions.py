@@ -121,7 +121,9 @@ def sync_detailed(
      Executes a chat completion using a managed instance or public model. Accepts Bearer access tokens or
     API keys. Supports streaming (SSE) when \"stream\": true. User content can include file parts with
     file.filename and base64 file.file_data. Accepts up to 10 documents and 50 MiB of decoded files per
-    request. Extracted document text is included in the model input.
+    request. Extracted document text is included in the model input. The image_generation tool accepts a
+    separate image model, an optional size, and an action of auto, generate, or edit. It returns images
+    in choices[].message.images or choices[].delta.images on streams.
 
     Args:
         x_paranoid (bool | Unset):  Default: False.
@@ -162,7 +164,9 @@ def sync(
      Executes a chat completion using a managed instance or public model. Accepts Bearer access tokens or
     API keys. Supports streaming (SSE) when \"stream\": true. User content can include file parts with
     file.filename and base64 file.file_data. Accepts up to 10 documents and 50 MiB of decoded files per
-    request. Extracted document text is included in the model input.
+    request. Extracted document text is included in the model input. The image_generation tool accepts a
+    separate image model, an optional size, and an action of auto, generate, or edit. It returns images
+    in choices[].message.images or choices[].delta.images on streams.
 
     Args:
         x_paranoid (bool | Unset):  Default: False.
@@ -198,7 +202,9 @@ async def asyncio_detailed(
      Executes a chat completion using a managed instance or public model. Accepts Bearer access tokens or
     API keys. Supports streaming (SSE) when \"stream\": true. User content can include file parts with
     file.filename and base64 file.file_data. Accepts up to 10 documents and 50 MiB of decoded files per
-    request. Extracted document text is included in the model input.
+    request. Extracted document text is included in the model input. The image_generation tool accepts a
+    separate image model, an optional size, and an action of auto, generate, or edit. It returns images
+    in choices[].message.images or choices[].delta.images on streams.
 
     Args:
         x_paranoid (bool | Unset):  Default: False.
@@ -237,7 +243,9 @@ async def asyncio(
      Executes a chat completion using a managed instance or public model. Accepts Bearer access tokens or
     API keys. Supports streaming (SSE) when \"stream\": true. User content can include file parts with
     file.filename and base64 file.file_data. Accepts up to 10 documents and 50 MiB of decoded files per
-    request. Extracted document text is included in the model input.
+    request. Extracted document text is included in the model input. The image_generation tool accepts a
+    separate image model, an optional size, and an action of auto, generate, or edit. It returns images
+    in choices[].message.images or choices[].delta.images on streams.
 
     Args:
         x_paranoid (bool | Unset):  Default: False.

@@ -17,18 +17,18 @@ T = TypeVar("T", bound="ExecutionSystemOneRequest")
 
 @_attrs_define
 class ExecutionSystemOneRequest:
-    """Request up to 32 MiB and depth 64, with at most 1 MiB of original JSON excluding only the top-level images value; at
-    most 64 questions. Each instructions/criteria value is bounded to 64 KiB of JSON. Images require Qwen3.5-9B,
-    DiffusionGemma, Clef or Clef Flash; Nimble rejects images. Nested media inputs and unknown fields are rejected.
+    """Request up to 32 MiB and depth 64, with at most 1 MiB of original JSON excluding the top-level images value and at
+    most 64 questions. Each instructions/criteria value is bounded to 64 KiB of JSON. Images require a compatible
+    decision model, such as Clef 2, Clef Flash, Qwen3.5-9B or DiffusionGemma.
 
         Attributes:
             model (str):
             questions (ExecutionSystemOneRequestQuestions): Nonblank question IDs up to 256 UTF-8 bytes; insertion order is
                 retained.
             state (ExecutionSystemOneRequestStateType1 | list[Any] | str):
-            images (list[str] | Unset): Inline images only, in attachment order. At most 5 MiB decoded and 16 million pixels
-                each. Runtime validates actual image content and its declared MIME type. Remote and file URLs, malformed base64
-                and null are rejected.
+            images (list[str] | Unset): Inline images in attachment order, up to 16 million pixels each. Clef 2 supports 32
+                images and 16 MiB decoded in total. Other compatible models accept up to four images and 5 MiB decoded per
+                image.
             instructions (None | str | Unset): Native Qwen/DiffusionGemma global instructions; Clef/Nimble reject nonempty
                 global instructions.
     """

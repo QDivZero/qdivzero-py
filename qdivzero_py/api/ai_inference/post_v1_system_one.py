@@ -48,6 +48,11 @@ def _parse_response(
 
         return response_401
 
+    if response.status_code == 402:
+        response_402 = ErrorResponse.from_dict(response.json())
+
+        return response_402
+
     if response.status_code == 403:
         response_403 = ErrorResponse.from_dict(response.json())
 
@@ -67,6 +72,11 @@ def _parse_response(
         response_415 = ErrorResponse.from_dict(response.json())
 
         return response_415
+
+    if response.status_code == 429:
+        response_429 = ErrorResponse.from_dict(response.json())
+
+        return response_429
 
     if response.status_code == 503:
         response_503 = ErrorResponse.from_dict(response.json())
@@ -102,23 +112,19 @@ def sync_detailed(
 ) -> Response[ErrorResponse | ExecutionSystemOneResponse]:
     """Answer typed questions about a text or JSON state
 
-     Account-owned decision serving name or instance UUID, public:clef-flash, or
-    subscription:cloudflare/clef-flash when configured. Up to 64 questions, choice 1..26 options, noul
-    optional true/false descriptions, score 2..10 ordered levels. Request limit 32 MiB with 1 MiB of
-    non-image metadata; Clef Flash requests are limited to 20 MB including the RunPod input envelope.
-    Response limit 1 MiB, nesting 64. Optional images accepts up to four inline base64 PNG, JPEG or WebP
-    data URLs, at most 5 MiB decoded and 16 million pixels per image. Images require Clef Flash or a
-    compatible managed decision instance. Nested media and unknown fields are rejected. Question
-    instructions and descriptions are strings or null. Optional global instructions are supported by
-    native Qwen and DiffusionGemma; Clef and Nimble reject nonempty global instructions. Timeout two
-    minutes after readiness.
+     Account-owned decision serving name or instance UUID, or a configured Clef Flash or Clef 2 public or
+    subscription alias. Up to 64 questions, choice 1..26 options, noul optional true/false descriptions,
+    score 2..10 ordered levels. Request limit 32 MiB with 1 MiB of non-image metadata. Response limit 1
+    MiB, nesting 64. Compatible models accept up to four inline PNG, JPEG or WebP images, up to 5 MiB
+    decoded per image. Clef 2 accepts up to 32 images and 16 MiB decoded in total. Question instructions
+    and descriptions are strings or null. Optional global instructions are supported by native Qwen and
+    DiffusionGemma. Timeout two minutes after readiness.
 
     Args:
         body (ExecutionSystemOneRequest): Request up to 32 MiB and depth 64, with at most 1 MiB of
-            original JSON excluding only the top-level images value; at most 64 questions. Each
-            instructions/criteria value is bounded to 64 KiB of JSON. Images require Qwen3.5-9B,
-            DiffusionGemma, Clef or Clef Flash; Nimble rejects images. Nested media inputs and unknown
-            fields are rejected.
+            original JSON excluding the top-level images value and at most 64 questions. Each
+            instructions/criteria value is bounded to 64 KiB of JSON. Images require a compatible
+            decision model, such as Clef 2, Clef Flash, Qwen3.5-9B or DiffusionGemma.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -146,23 +152,19 @@ def sync(
 ) -> ErrorResponse | ExecutionSystemOneResponse | None:
     """Answer typed questions about a text or JSON state
 
-     Account-owned decision serving name or instance UUID, public:clef-flash, or
-    subscription:cloudflare/clef-flash when configured. Up to 64 questions, choice 1..26 options, noul
-    optional true/false descriptions, score 2..10 ordered levels. Request limit 32 MiB with 1 MiB of
-    non-image metadata; Clef Flash requests are limited to 20 MB including the RunPod input envelope.
-    Response limit 1 MiB, nesting 64. Optional images accepts up to four inline base64 PNG, JPEG or WebP
-    data URLs, at most 5 MiB decoded and 16 million pixels per image. Images require Clef Flash or a
-    compatible managed decision instance. Nested media and unknown fields are rejected. Question
-    instructions and descriptions are strings or null. Optional global instructions are supported by
-    native Qwen and DiffusionGemma; Clef and Nimble reject nonempty global instructions. Timeout two
-    minutes after readiness.
+     Account-owned decision serving name or instance UUID, or a configured Clef Flash or Clef 2 public or
+    subscription alias. Up to 64 questions, choice 1..26 options, noul optional true/false descriptions,
+    score 2..10 ordered levels. Request limit 32 MiB with 1 MiB of non-image metadata. Response limit 1
+    MiB, nesting 64. Compatible models accept up to four inline PNG, JPEG or WebP images, up to 5 MiB
+    decoded per image. Clef 2 accepts up to 32 images and 16 MiB decoded in total. Question instructions
+    and descriptions are strings or null. Optional global instructions are supported by native Qwen and
+    DiffusionGemma. Timeout two minutes after readiness.
 
     Args:
         body (ExecutionSystemOneRequest): Request up to 32 MiB and depth 64, with at most 1 MiB of
-            original JSON excluding only the top-level images value; at most 64 questions. Each
-            instructions/criteria value is bounded to 64 KiB of JSON. Images require Qwen3.5-9B,
-            DiffusionGemma, Clef or Clef Flash; Nimble rejects images. Nested media inputs and unknown
-            fields are rejected.
+            original JSON excluding the top-level images value and at most 64 questions. Each
+            instructions/criteria value is bounded to 64 KiB of JSON. Images require a compatible
+            decision model, such as Clef 2, Clef Flash, Qwen3.5-9B or DiffusionGemma.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -185,23 +187,19 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | ExecutionSystemOneResponse]:
     """Answer typed questions about a text or JSON state
 
-     Account-owned decision serving name or instance UUID, public:clef-flash, or
-    subscription:cloudflare/clef-flash when configured. Up to 64 questions, choice 1..26 options, noul
-    optional true/false descriptions, score 2..10 ordered levels. Request limit 32 MiB with 1 MiB of
-    non-image metadata; Clef Flash requests are limited to 20 MB including the RunPod input envelope.
-    Response limit 1 MiB, nesting 64. Optional images accepts up to four inline base64 PNG, JPEG or WebP
-    data URLs, at most 5 MiB decoded and 16 million pixels per image. Images require Clef Flash or a
-    compatible managed decision instance. Nested media and unknown fields are rejected. Question
-    instructions and descriptions are strings or null. Optional global instructions are supported by
-    native Qwen and DiffusionGemma; Clef and Nimble reject nonempty global instructions. Timeout two
-    minutes after readiness.
+     Account-owned decision serving name or instance UUID, or a configured Clef Flash or Clef 2 public or
+    subscription alias. Up to 64 questions, choice 1..26 options, noul optional true/false descriptions,
+    score 2..10 ordered levels. Request limit 32 MiB with 1 MiB of non-image metadata. Response limit 1
+    MiB, nesting 64. Compatible models accept up to four inline PNG, JPEG or WebP images, up to 5 MiB
+    decoded per image. Clef 2 accepts up to 32 images and 16 MiB decoded in total. Question instructions
+    and descriptions are strings or null. Optional global instructions are supported by native Qwen and
+    DiffusionGemma. Timeout two minutes after readiness.
 
     Args:
         body (ExecutionSystemOneRequest): Request up to 32 MiB and depth 64, with at most 1 MiB of
-            original JSON excluding only the top-level images value; at most 64 questions. Each
-            instructions/criteria value is bounded to 64 KiB of JSON. Images require Qwen3.5-9B,
-            DiffusionGemma, Clef or Clef Flash; Nimble rejects images. Nested media inputs and unknown
-            fields are rejected.
+            original JSON excluding the top-level images value and at most 64 questions. Each
+            instructions/criteria value is bounded to 64 KiB of JSON. Images require a compatible
+            decision model, such as Clef 2, Clef Flash, Qwen3.5-9B or DiffusionGemma.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -227,23 +225,19 @@ async def asyncio(
 ) -> ErrorResponse | ExecutionSystemOneResponse | None:
     """Answer typed questions about a text or JSON state
 
-     Account-owned decision serving name or instance UUID, public:clef-flash, or
-    subscription:cloudflare/clef-flash when configured. Up to 64 questions, choice 1..26 options, noul
-    optional true/false descriptions, score 2..10 ordered levels. Request limit 32 MiB with 1 MiB of
-    non-image metadata; Clef Flash requests are limited to 20 MB including the RunPod input envelope.
-    Response limit 1 MiB, nesting 64. Optional images accepts up to four inline base64 PNG, JPEG or WebP
-    data URLs, at most 5 MiB decoded and 16 million pixels per image. Images require Clef Flash or a
-    compatible managed decision instance. Nested media and unknown fields are rejected. Question
-    instructions and descriptions are strings or null. Optional global instructions are supported by
-    native Qwen and DiffusionGemma; Clef and Nimble reject nonempty global instructions. Timeout two
-    minutes after readiness.
+     Account-owned decision serving name or instance UUID, or a configured Clef Flash or Clef 2 public or
+    subscription alias. Up to 64 questions, choice 1..26 options, noul optional true/false descriptions,
+    score 2..10 ordered levels. Request limit 32 MiB with 1 MiB of non-image metadata. Response limit 1
+    MiB, nesting 64. Compatible models accept up to four inline PNG, JPEG or WebP images, up to 5 MiB
+    decoded per image. Clef 2 accepts up to 32 images and 16 MiB decoded in total. Question instructions
+    and descriptions are strings or null. Optional global instructions are supported by native Qwen and
+    DiffusionGemma. Timeout two minutes after readiness.
 
     Args:
         body (ExecutionSystemOneRequest): Request up to 32 MiB and depth 64, with at most 1 MiB of
-            original JSON excluding only the top-level images value; at most 64 questions. Each
-            instructions/criteria value is bounded to 64 KiB of JSON. Images require Qwen3.5-9B,
-            DiffusionGemma, Clef or Clef Flash; Nimble rejects images. Nested media inputs and unknown
-            fields are rejected.
+            original JSON excluding the top-level images value and at most 64 questions. Each
+            instructions/criteria value is bounded to 64 KiB of JSON. Images require a compatible
+            decision model, such as Clef 2, Clef Flash, Qwen3.5-9B or DiffusionGemma.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

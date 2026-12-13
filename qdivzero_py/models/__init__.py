@@ -36,6 +36,7 @@ from .cellgemma_preset import CellgemmaPreset
 from .change_password_request import ChangePasswordRequest
 from .chat_message_envelope import ChatMessageEnvelope
 from .chat_request_envelope import ChatRequestEnvelope
+from .chat_request_envelope_tool_choice import ChatRequestEnvelopeToolChoice
 from .chat_request_envelope_tools_item import ChatRequestEnvelopeToolsItem
 from .chat_tool_call_envelope import ChatToolCallEnvelope
 from .chat_tool_call_function_envelope import ChatToolCallFunctionEnvelope
@@ -66,6 +67,7 @@ from .detection_stream_event import DetectionStreamEvent
 from .detection_stream_options import DetectionStreamOptions
 from .dismiss_request import DismissRequest
 from .dismiss_response import DismissResponse
+from .document_file_input import DocumentFileInput
 from .embeddings_request_envelope import EmbeddingsRequestEnvelope
 from .enable_shared_capacity_request import EnableSharedCapacityRequest
 from .error_response import ErrorResponse
@@ -146,6 +148,7 @@ from .image_detection_keypoint_output import ImageDetectionKeypointOutput
 from .image_detection_output import ImageDetectionOutput
 from .image_detection_result_output import ImageDetectionResultOutput
 from .image_generation_request import ImageGenerationRequest
+from .image_price_tier_response import ImagePriceTierResponse
 from .impersonation_info import ImpersonationInfo
 from .index_document_request import IndexDocumentRequest
 from .index_document_request_metadata import IndexDocumentRequestMetadata
@@ -224,7 +227,9 @@ from .post_v1_video_job_json_body import PostV1VideoJobJsonBody
 from .post_v1_video_job_json_body_aspect_ratio import PostV1VideoJobJsonBodyAspectRatio
 from .post_v1_video_job_json_body_fps import PostV1VideoJobJsonBodyFps
 from .post_v1_video_job_json_body_task import PostV1VideoJobJsonBodyTask
+from .post_vector_database_index_direct_files_body import PostVectorDatabaseIndexDirectFilesBody
 from .post_vector_database_index_direct_response_200 import PostVectorDatabaseIndexDirectResponse200
+from .post_vector_database_index_jobs_files_body import PostVectorDatabaseIndexJobsFilesBody
 from .post_vector_database_index_jobs_response_202 import PostVectorDatabaseIndexJobsResponse202
 from .post_vector_database_view_element_response_200 import PostVectorDatabaseViewElementResponse200
 from .preview_instance_request import PreviewInstanceRequest
@@ -391,6 +396,7 @@ __all__ = (
     "ChangePasswordRequest",
     "ChatMessageEnvelope",
     "ChatRequestEnvelope",
+    "ChatRequestEnvelopeToolChoice",
     "ChatRequestEnvelopeToolsItem",
     "ChatToolCallEnvelope",
     "ChatToolCallFunctionEnvelope",
@@ -421,6 +427,7 @@ __all__ = (
     "DetectionStreamOptions",
     "DismissRequest",
     "DismissResponse",
+    "DocumentFileInput",
     "EmbeddingsRequestEnvelope",
     "EnableSharedCapacityRequest",
     "ErrorResponse",
@@ -501,6 +508,7 @@ __all__ = (
     "ImageDetectionOutput",
     "ImageDetectionResultOutput",
     "ImageGenerationRequest",
+    "ImagePriceTierResponse",
     "ImpersonationInfo",
     "IndexDocumentRequest",
     "IndexDocumentRequestMetadata",
@@ -579,7 +587,9 @@ __all__ = (
     "PostV1VideoJobJsonBodyAspectRatio",
     "PostV1VideoJobJsonBodyFps",
     "PostV1VideoJobJsonBodyTask",
+    "PostVectorDatabaseIndexDirectFilesBody",
     "PostVectorDatabaseIndexDirectResponse200",
+    "PostVectorDatabaseIndexJobsFilesBody",
     "PostVectorDatabaseIndexJobsResponse202",
     "PostVectorDatabaseViewElementResponse200",
     "PreviewInstanceRequest",

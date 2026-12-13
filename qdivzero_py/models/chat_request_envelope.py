@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.chat_message_envelope import ChatMessageEnvelope
+    from ..models.chat_request_envelope_tool_choice import ChatRequestEnvelopeToolChoice
     from ..models.chat_request_envelope_tools_item import ChatRequestEnvelopeToolsItem
 
 
@@ -28,6 +29,7 @@ class ChatRequestEnvelope:
         speaker (str | Unset):
         stream (bool | Unset):
         temperature (float | Unset):
+        tool_choice (ChatRequestEnvelopeToolChoice | Unset):
         tools (list[ChatRequestEnvelopeToolsItem] | Unset):
         top_p (float | Unset):
     """
@@ -40,6 +42,7 @@ class ChatRequestEnvelope:
     speaker: str | Unset = UNSET
     stream: bool | Unset = UNSET
     temperature: float | Unset = UNSET
+    tool_choice: ChatRequestEnvelopeToolChoice | Unset = UNSET
     tools: list[ChatRequestEnvelopeToolsItem] | Unset = UNSET
     top_p: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -67,6 +70,10 @@ class ChatRequestEnvelope:
         stream = self.stream
 
         temperature = self.temperature
+
+        tool_choice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.tool_choice, Unset):
+            tool_choice = self.tool_choice.to_dict()
 
         tools: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.tools, Unset):
@@ -96,6 +103,8 @@ class ChatRequestEnvelope:
             field_dict["stream"] = stream
         if temperature is not UNSET:
             field_dict["temperature"] = temperature
+        if tool_choice is not UNSET:
+            field_dict["tool_choice"] = tool_choice
         if tools is not UNSET:
             field_dict["tools"] = tools
         if top_p is not UNSET:
@@ -106,6 +115,7 @@ class ChatRequestEnvelope:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.chat_message_envelope import ChatMessageEnvelope
+        from ..models.chat_request_envelope_tool_choice import ChatRequestEnvelopeToolChoice
         from ..models.chat_request_envelope_tools_item import ChatRequestEnvelopeToolsItem
 
         d = dict(src_dict)
@@ -132,6 +142,13 @@ class ChatRequestEnvelope:
 
         temperature = d.pop("temperature", UNSET)
 
+        _tool_choice = d.pop("tool_choice", UNSET)
+        tool_choice: ChatRequestEnvelopeToolChoice | Unset
+        if isinstance(_tool_choice, Unset):
+            tool_choice = UNSET
+        else:
+            tool_choice = ChatRequestEnvelopeToolChoice.from_dict(_tool_choice)
+
         _tools = d.pop("tools", UNSET)
         tools: list[ChatRequestEnvelopeToolsItem] | Unset = UNSET
         if _tools is not UNSET:
@@ -152,6 +169,7 @@ class ChatRequestEnvelope:
             speaker=speaker,
             stream=stream,
             temperature=temperature,
+            tool_choice=tool_choice,
             tools=tools,
             top_p=top_p,
         )

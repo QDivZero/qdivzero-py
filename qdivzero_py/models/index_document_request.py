@@ -9,6 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.document_file_input import DocumentFileInput
     from ..models.index_document_request_metadata import IndexDocumentRequestMetadata
     from ..models.index_document_source_request import IndexDocumentSourceRequest
 
@@ -22,6 +23,7 @@ class IndexDocumentRequest:
     Attributes:
         content (str | Unset):
         content_image_url (str | Unset):
+        file (DocumentFileInput | Unset):
         id (str | Unset):
         metadata (IndexDocumentRequestMetadata | Unset): Up to 28 exact-match filterable metadata fields per document.
         source (IndexDocumentSourceRequest | Unset):
@@ -29,6 +31,7 @@ class IndexDocumentRequest:
 
     content: str | Unset = UNSET
     content_image_url: str | Unset = UNSET
+    file: DocumentFileInput | Unset = UNSET
     id: str | Unset = UNSET
     metadata: IndexDocumentRequestMetadata | Unset = UNSET
     source: IndexDocumentSourceRequest | Unset = UNSET
@@ -38,6 +41,10 @@ class IndexDocumentRequest:
         content = self.content
 
         content_image_url = self.content_image_url
+
+        file: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.file, Unset):
+            file = self.file.to_dict()
 
         id = self.id
 
@@ -56,6 +63,8 @@ class IndexDocumentRequest:
             field_dict["content"] = content
         if content_image_url is not UNSET:
             field_dict["content_image_url"] = content_image_url
+        if file is not UNSET:
+            field_dict["file"] = file
         if id is not UNSET:
             field_dict["id"] = id
         if metadata is not UNSET:
@@ -67,6 +76,7 @@ class IndexDocumentRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.document_file_input import DocumentFileInput
         from ..models.index_document_request_metadata import IndexDocumentRequestMetadata
         from ..models.index_document_source_request import IndexDocumentSourceRequest
 
@@ -74,6 +84,13 @@ class IndexDocumentRequest:
         content = d.pop("content", UNSET)
 
         content_image_url = d.pop("content_image_url", UNSET)
+
+        _file = d.pop("file", UNSET)
+        file: DocumentFileInput | Unset
+        if isinstance(_file, Unset):
+            file = UNSET
+        else:
+            file = DocumentFileInput.from_dict(_file)
 
         id = d.pop("id", UNSET)
 
@@ -94,6 +111,7 @@ class IndexDocumentRequest:
         index_document_request = cls(
             content=content,
             content_image_url=content_image_url,
+            file=file,
             id=id,
             metadata=metadata,
             source=source,

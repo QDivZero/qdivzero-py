@@ -26,8 +26,10 @@ class InstanceResponse:
         cost_optimization_min_savings_percent (float | Unset):
         created_at (str | Unset):
         description (str | Unset):
+        download_size_bytes (int | Unset):
         estimated_required_vram_gb (float | Unset):
         failure_reason (str | Unset):
+        gguf_model_path (str | Unset):
         gpu_count (int | Unset):
         gpu_preferences (list[GpuPreferenceResponse] | Unset):
         huggingface_repo_id (str | Unset):
@@ -68,8 +70,10 @@ class InstanceResponse:
     cost_optimization_min_savings_percent: float | Unset = UNSET
     created_at: str | Unset = UNSET
     description: str | Unset = UNSET
+    download_size_bytes: int | Unset = UNSET
     estimated_required_vram_gb: float | Unset = UNSET
     failure_reason: str | Unset = UNSET
+    gguf_model_path: str | Unset = UNSET
     gpu_count: int | Unset = UNSET
     gpu_preferences: list[GpuPreferenceResponse] | Unset = UNSET
     huggingface_repo_id: str | Unset = UNSET
@@ -117,9 +121,13 @@ class InstanceResponse:
 
         description = self.description
 
+        download_size_bytes = self.download_size_bytes
+
         estimated_required_vram_gb = self.estimated_required_vram_gb
 
         failure_reason = self.failure_reason
+
+        gguf_model_path = self.gguf_model_path
 
         gpu_count = self.gpu_count
 
@@ -211,10 +219,14 @@ class InstanceResponse:
             field_dict["created_at"] = created_at
         if description is not UNSET:
             field_dict["description"] = description
+        if download_size_bytes is not UNSET:
+            field_dict["download_size_bytes"] = download_size_bytes
         if estimated_required_vram_gb is not UNSET:
             field_dict["estimated_required_vram_gb"] = estimated_required_vram_gb
         if failure_reason is not UNSET:
             field_dict["failure_reason"] = failure_reason
+        if gguf_model_path is not UNSET:
+            field_dict["gguf_model_path"] = gguf_model_path
         if gpu_count is not UNSET:
             field_dict["gpu_count"] = gpu_count
         if gpu_preferences is not UNSET:
@@ -300,9 +312,13 @@ class InstanceResponse:
 
         description = d.pop("description", UNSET)
 
+        download_size_bytes = d.pop("download_size_bytes", UNSET)
+
         estimated_required_vram_gb = d.pop("estimated_required_vram_gb", UNSET)
 
         failure_reason = d.pop("failure_reason", UNSET)
+
+        gguf_model_path = d.pop("gguf_model_path", UNSET)
 
         gpu_count = d.pop("gpu_count", UNSET)
 
@@ -387,8 +403,10 @@ class InstanceResponse:
             cost_optimization_min_savings_percent=cost_optimization_min_savings_percent,
             created_at=created_at,
             description=description,
+            download_size_bytes=download_size_bytes,
             estimated_required_vram_gb=estimated_required_vram_gb,
             failure_reason=failure_reason,
+            gguf_model_path=gguf_model_path,
             gpu_count=gpu_count,
             gpu_preferences=gpu_preferences,
             huggingface_repo_id=huggingface_repo_id,
