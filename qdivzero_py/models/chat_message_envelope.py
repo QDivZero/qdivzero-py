@@ -20,6 +20,8 @@ class ChatMessageEnvelope:
     """
     Attributes:
         content (list[int] | Unset):
+        name (str | Unset): Optional participant alias for system, developer, user or assistant messages. Not
+            authenticated identity.
         reasoning (str | Unset):
         reasoning_content (str | Unset):
         role (str | Unset):
@@ -28,6 +30,7 @@ class ChatMessageEnvelope:
     """
 
     content: list[int] | Unset = UNSET
+    name: str | Unset = UNSET
     reasoning: str | Unset = UNSET
     reasoning_content: str | Unset = UNSET
     role: str | Unset = UNSET
@@ -39,6 +42,8 @@ class ChatMessageEnvelope:
         content: list[int] | Unset = UNSET
         if not isinstance(self.content, Unset):
             content = self.content
+
+        name = self.name
 
         reasoning = self.reasoning
 
@@ -60,6 +65,8 @@ class ChatMessageEnvelope:
         field_dict.update({})
         if content is not UNSET:
             field_dict["content"] = content
+        if name is not UNSET:
+            field_dict["name"] = name
         if reasoning is not UNSET:
             field_dict["reasoning"] = reasoning
         if reasoning_content is not UNSET:
@@ -80,6 +87,8 @@ class ChatMessageEnvelope:
         d = dict(src_dict)
         content = cast(list[int], d.pop("content", UNSET))
 
+        name = d.pop("name", UNSET)
+
         reasoning = d.pop("reasoning", UNSET)
 
         reasoning_content = d.pop("reasoning_content", UNSET)
@@ -99,6 +108,7 @@ class ChatMessageEnvelope:
 
         chat_message_envelope = cls(
             content=content,
+            name=name,
             reasoning=reasoning,
             reasoning_content=reasoning_content,
             role=role,

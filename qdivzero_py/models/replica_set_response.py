@@ -29,9 +29,12 @@ class ReplicaSetResponse:
         serving_name (str | Unset):
         smart_allow_community (bool | Unset):
         smart_allow_spot (bool | Unset):
+        smart_max_gpu_count (int | Unset):
         smart_max_price_per_hour_usd (float | Unset):
         smart_min_gpu_class (str | Unset):
+        smart_min_host_ram_gb (int | Unset):
         smart_min_total_tflops (float | Unset):
+        smart_min_vram_gb (int | Unset):
         smart_provider_filter_mode (str | Unset):
         smart_provider_preference (str | Unset):
         smart_region (str | Unset):
@@ -58,9 +61,12 @@ class ReplicaSetResponse:
     serving_name: str | Unset = UNSET
     smart_allow_community: bool | Unset = UNSET
     smart_allow_spot: bool | Unset = UNSET
+    smart_max_gpu_count: int | Unset = UNSET
     smart_max_price_per_hour_usd: float | Unset = UNSET
     smart_min_gpu_class: str | Unset = UNSET
+    smart_min_host_ram_gb: int | Unset = UNSET
     smart_min_total_tflops: float | Unset = UNSET
+    smart_min_vram_gb: int | Unset = UNSET
     smart_provider_filter_mode: str | Unset = UNSET
     smart_provider_preference: str | Unset = UNSET
     smart_region: str | Unset = UNSET
@@ -102,11 +108,17 @@ class ReplicaSetResponse:
 
         smart_allow_spot = self.smart_allow_spot
 
+        smart_max_gpu_count = self.smart_max_gpu_count
+
         smart_max_price_per_hour_usd = self.smart_max_price_per_hour_usd
 
         smart_min_gpu_class = self.smart_min_gpu_class
 
+        smart_min_host_ram_gb = self.smart_min_host_ram_gb
+
         smart_min_total_tflops = self.smart_min_total_tflops
+
+        smart_min_vram_gb = self.smart_min_vram_gb
 
         smart_provider_filter_mode = self.smart_provider_filter_mode
 
@@ -163,12 +175,18 @@ class ReplicaSetResponse:
             field_dict["smart_allow_community"] = smart_allow_community
         if smart_allow_spot is not UNSET:
             field_dict["smart_allow_spot"] = smart_allow_spot
+        if smart_max_gpu_count is not UNSET:
+            field_dict["smart_max_gpu_count"] = smart_max_gpu_count
         if smart_max_price_per_hour_usd is not UNSET:
             field_dict["smart_max_price_per_hour_usd"] = smart_max_price_per_hour_usd
         if smart_min_gpu_class is not UNSET:
             field_dict["smart_min_gpu_class"] = smart_min_gpu_class
+        if smart_min_host_ram_gb is not UNSET:
+            field_dict["smart_min_host_ram_gb"] = smart_min_host_ram_gb
         if smart_min_total_tflops is not UNSET:
             field_dict["smart_min_total_tflops"] = smart_min_total_tflops
+        if smart_min_vram_gb is not UNSET:
+            field_dict["smart_min_vram_gb"] = smart_min_vram_gb
         if smart_provider_filter_mode is not UNSET:
             field_dict["smart_provider_filter_mode"] = smart_provider_filter_mode
         if smart_provider_preference is not UNSET:
@@ -223,11 +241,17 @@ class ReplicaSetResponse:
 
         smart_allow_spot = d.pop("smart_allow_spot", UNSET)
 
+        smart_max_gpu_count = d.pop("smart_max_gpu_count", UNSET)
+
         smart_max_price_per_hour_usd = d.pop("smart_max_price_per_hour_usd", UNSET)
 
         smart_min_gpu_class = d.pop("smart_min_gpu_class", UNSET)
 
+        smart_min_host_ram_gb = d.pop("smart_min_host_ram_gb", UNSET)
+
         smart_min_total_tflops = d.pop("smart_min_total_tflops", UNSET)
+
+        smart_min_vram_gb = d.pop("smart_min_vram_gb", UNSET)
 
         smart_provider_filter_mode = d.pop("smart_provider_filter_mode", UNSET)
 
@@ -264,9 +288,12 @@ class ReplicaSetResponse:
             serving_name=serving_name,
             smart_allow_community=smart_allow_community,
             smart_allow_spot=smart_allow_spot,
+            smart_max_gpu_count=smart_max_gpu_count,
             smart_max_price_per_hour_usd=smart_max_price_per_hour_usd,
             smart_min_gpu_class=smart_min_gpu_class,
+            smart_min_host_ram_gb=smart_min_host_ram_gb,
             smart_min_total_tflops=smart_min_total_tflops,
+            smart_min_vram_gb=smart_min_vram_gb,
             smart_provider_filter_mode=smart_provider_filter_mode,
             smart_provider_preference=smart_provider_preference,
             smart_region=smart_region,

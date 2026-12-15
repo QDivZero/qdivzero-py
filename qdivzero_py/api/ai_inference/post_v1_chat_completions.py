@@ -10,16 +10,20 @@ from ...models.error_response import ErrorResponse
 from ...models.post_v1_chat_completions_response_200 import PostV1ChatCompletionsResponse200
 from ...models.post_v1_chat_completions_response_403 import PostV1ChatCompletionsResponse403
 from ...models.post_v1_chat_completions_x_paranoid_mode import PostV1ChatCompletionsXParanoidMode
-from ...types import Response, Unset
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
     body: ChatRequestEnvelope,
+    x_firewall: str | Unset = UNSET,
     x_paranoid: bool | Unset = False,
     x_paranoid_mode: PostV1ChatCompletionsXParanoidMode | Unset = PostV1ChatCompletionsXParanoidMode.REDACTED,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+    if not isinstance(x_firewall, Unset):
+        headers["X-Firewall"] = x_firewall
+
     if not isinstance(x_paranoid, Unset):
         headers["x-paranoid"] = "true" if x_paranoid else "false"
 
@@ -113,6 +117,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: ChatRequestEnvelope,
+    x_firewall: str | Unset = UNSET,
     x_paranoid: bool | Unset = False,
     x_paranoid_mode: PostV1ChatCompletionsXParanoidMode | Unset = PostV1ChatCompletionsXParanoidMode.REDACTED,
 ) -> Response[ErrorResponse | PostV1ChatCompletionsResponse200 | PostV1ChatCompletionsResponse403]:
@@ -126,6 +131,7 @@ def sync_detailed(
     in choices[].message.images or choices[].delta.images on streams.
 
     Args:
+        x_firewall (str | Unset):
         x_paranoid (bool | Unset):  Default: False.
         x_paranoid_mode (PostV1ChatCompletionsXParanoidMode | Unset):  Default:
             PostV1ChatCompletionsXParanoidMode.REDACTED.
@@ -141,6 +147,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        x_firewall=x_firewall,
         x_paranoid=x_paranoid,
         x_paranoid_mode=x_paranoid_mode,
     )
@@ -156,6 +163,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: ChatRequestEnvelope,
+    x_firewall: str | Unset = UNSET,
     x_paranoid: bool | Unset = False,
     x_paranoid_mode: PostV1ChatCompletionsXParanoidMode | Unset = PostV1ChatCompletionsXParanoidMode.REDACTED,
 ) -> ErrorResponse | PostV1ChatCompletionsResponse200 | PostV1ChatCompletionsResponse403 | None:
@@ -169,6 +177,7 @@ def sync(
     in choices[].message.images or choices[].delta.images on streams.
 
     Args:
+        x_firewall (str | Unset):
         x_paranoid (bool | Unset):  Default: False.
         x_paranoid_mode (PostV1ChatCompletionsXParanoidMode | Unset):  Default:
             PostV1ChatCompletionsXParanoidMode.REDACTED.
@@ -185,6 +194,7 @@ def sync(
     return sync_detailed(
         client=client,
         body=body,
+        x_firewall=x_firewall,
         x_paranoid=x_paranoid,
         x_paranoid_mode=x_paranoid_mode,
     ).parsed
@@ -194,6 +204,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: ChatRequestEnvelope,
+    x_firewall: str | Unset = UNSET,
     x_paranoid: bool | Unset = False,
     x_paranoid_mode: PostV1ChatCompletionsXParanoidMode | Unset = PostV1ChatCompletionsXParanoidMode.REDACTED,
 ) -> Response[ErrorResponse | PostV1ChatCompletionsResponse200 | PostV1ChatCompletionsResponse403]:
@@ -207,6 +218,7 @@ async def asyncio_detailed(
     in choices[].message.images or choices[].delta.images on streams.
 
     Args:
+        x_firewall (str | Unset):
         x_paranoid (bool | Unset):  Default: False.
         x_paranoid_mode (PostV1ChatCompletionsXParanoidMode | Unset):  Default:
             PostV1ChatCompletionsXParanoidMode.REDACTED.
@@ -222,6 +234,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        x_firewall=x_firewall,
         x_paranoid=x_paranoid,
         x_paranoid_mode=x_paranoid_mode,
     )
@@ -235,6 +248,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: ChatRequestEnvelope,
+    x_firewall: str | Unset = UNSET,
     x_paranoid: bool | Unset = False,
     x_paranoid_mode: PostV1ChatCompletionsXParanoidMode | Unset = PostV1ChatCompletionsXParanoidMode.REDACTED,
 ) -> ErrorResponse | PostV1ChatCompletionsResponse200 | PostV1ChatCompletionsResponse403 | None:
@@ -248,6 +262,7 @@ async def asyncio(
     in choices[].message.images or choices[].delta.images on streams.
 
     Args:
+        x_firewall (str | Unset):
         x_paranoid (bool | Unset):  Default: False.
         x_paranoid_mode (PostV1ChatCompletionsXParanoidMode | Unset):  Default:
             PostV1ChatCompletionsXParanoidMode.REDACTED.
@@ -265,6 +280,7 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             body=body,
+            x_firewall=x_firewall,
             x_paranoid=x_paranoid,
             x_paranoid_mode=x_paranoid_mode,
         )

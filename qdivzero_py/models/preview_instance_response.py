@@ -34,9 +34,12 @@ class PreviewInstanceResponse:
         smart_allow_spot (bool | Unset):
         smart_current_gpu (CatalogGPUResponse | Unset):
         smart_current_price_per_hour_eur (float | Unset):
+        smart_max_gpu_count (int | Unset):
         smart_max_price_per_hour_eur (float | Unset):
         smart_min_gpu_class (str | Unset):
+        smart_min_host_ram_gb (int | Unset):
         smart_min_total_tflops (float | Unset):
+        smart_min_vram_gb (int | Unset):
         smart_provider_filter_mode (str | Unset):
         smart_provider_preference (str | Unset):
         smart_recommended_max_price_per_hour_eur (float | Unset):
@@ -60,9 +63,12 @@ class PreviewInstanceResponse:
     smart_allow_spot: bool | Unset = UNSET
     smart_current_gpu: CatalogGPUResponse | Unset = UNSET
     smart_current_price_per_hour_eur: float | Unset = UNSET
+    smart_max_gpu_count: int | Unset = UNSET
     smart_max_price_per_hour_eur: float | Unset = UNSET
     smart_min_gpu_class: str | Unset = UNSET
+    smart_min_host_ram_gb: int | Unset = UNSET
     smart_min_total_tflops: float | Unset = UNSET
+    smart_min_vram_gb: int | Unset = UNSET
     smart_provider_filter_mode: str | Unset = UNSET
     smart_provider_preference: str | Unset = UNSET
     smart_recommended_max_price_per_hour_eur: float | Unset = UNSET
@@ -113,11 +119,17 @@ class PreviewInstanceResponse:
 
         smart_current_price_per_hour_eur = self.smart_current_price_per_hour_eur
 
+        smart_max_gpu_count = self.smart_max_gpu_count
+
         smart_max_price_per_hour_eur = self.smart_max_price_per_hour_eur
 
         smart_min_gpu_class = self.smart_min_gpu_class
 
+        smart_min_host_ram_gb = self.smart_min_host_ram_gb
+
         smart_min_total_tflops = self.smart_min_total_tflops
+
+        smart_min_vram_gb = self.smart_min_vram_gb
 
         smart_provider_filter_mode = self.smart_provider_filter_mode
 
@@ -168,12 +180,18 @@ class PreviewInstanceResponse:
             field_dict["smart_current_gpu"] = smart_current_gpu
         if smart_current_price_per_hour_eur is not UNSET:
             field_dict["smart_current_price_per_hour_eur"] = smart_current_price_per_hour_eur
+        if smart_max_gpu_count is not UNSET:
+            field_dict["smart_max_gpu_count"] = smart_max_gpu_count
         if smart_max_price_per_hour_eur is not UNSET:
             field_dict["smart_max_price_per_hour_eur"] = smart_max_price_per_hour_eur
         if smart_min_gpu_class is not UNSET:
             field_dict["smart_min_gpu_class"] = smart_min_gpu_class
+        if smart_min_host_ram_gb is not UNSET:
+            field_dict["smart_min_host_ram_gb"] = smart_min_host_ram_gb
         if smart_min_total_tflops is not UNSET:
             field_dict["smart_min_total_tflops"] = smart_min_total_tflops
+        if smart_min_vram_gb is not UNSET:
+            field_dict["smart_min_vram_gb"] = smart_min_vram_gb
         if smart_provider_filter_mode is not UNSET:
             field_dict["smart_provider_filter_mode"] = smart_provider_filter_mode
         if smart_provider_preference is not UNSET:
@@ -253,11 +271,17 @@ class PreviewInstanceResponse:
 
         smart_current_price_per_hour_eur = d.pop("smart_current_price_per_hour_eur", UNSET)
 
+        smart_max_gpu_count = d.pop("smart_max_gpu_count", UNSET)
+
         smart_max_price_per_hour_eur = d.pop("smart_max_price_per_hour_eur", UNSET)
 
         smart_min_gpu_class = d.pop("smart_min_gpu_class", UNSET)
 
+        smart_min_host_ram_gb = d.pop("smart_min_host_ram_gb", UNSET)
+
         smart_min_total_tflops = d.pop("smart_min_total_tflops", UNSET)
+
+        smart_min_vram_gb = d.pop("smart_min_vram_gb", UNSET)
 
         smart_provider_filter_mode = d.pop("smart_provider_filter_mode", UNSET)
 
@@ -289,9 +313,12 @@ class PreviewInstanceResponse:
             smart_allow_spot=smart_allow_spot,
             smart_current_gpu=smart_current_gpu,
             smart_current_price_per_hour_eur=smart_current_price_per_hour_eur,
+            smart_max_gpu_count=smart_max_gpu_count,
             smart_max_price_per_hour_eur=smart_max_price_per_hour_eur,
             smart_min_gpu_class=smart_min_gpu_class,
+            smart_min_host_ram_gb=smart_min_host_ram_gb,
             smart_min_total_tflops=smart_min_total_tflops,
+            smart_min_vram_gb=smart_min_vram_gb,
             smart_provider_filter_mode=smart_provider_filter_mode,
             smart_provider_preference=smart_provider_preference,
             smart_recommended_max_price_per_hour_eur=smart_recommended_max_price_per_hour_eur,
