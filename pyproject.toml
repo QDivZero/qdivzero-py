@@ -1,6 +1,6 @@
 [project]
 name = "qdivzero-py"
-version = "1.0.4"
+version = "1.0.5"
 description = "A client library for accessing Tokenfactory API Gateway"
 authors = []
 requires-python = ">=3.11"

@@ -16,6 +16,7 @@ def _get_kwargs(
     instance_id: str,
     *,
     range_: GetInstanceUsageRange | Unset = UNSET,
+    metrics_only: bool | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -25,6 +26,8 @@ def _get_kwargs(
         json_range_ = range_.value
 
     params["range"] = json_range_
+
+    params["metrics_only"] = metrics_only
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -93,12 +96,14 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     range_: GetInstanceUsageRange | Unset = UNSET,
+    metrics_only: bool | Unset = UNSET,
 ) -> Response[ErrorResponse | InstanceUsageResponse | str]:
     """Get an inference instance usage and cost breakdown
 
     Args:
         instance_id (str):
         range_ (GetInstanceUsageRange | Unset):
+        metrics_only (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -111,6 +116,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         instance_id=instance_id,
         range_=range_,
+        metrics_only=metrics_only,
     )
 
     response = client.get_httpx_client().request(
@@ -125,12 +131,14 @@ def sync(
     *,
     client: AuthenticatedClient,
     range_: GetInstanceUsageRange | Unset = UNSET,
+    metrics_only: bool | Unset = UNSET,
 ) -> ErrorResponse | InstanceUsageResponse | str | None:
     """Get an inference instance usage and cost breakdown
 
     Args:
         instance_id (str):
         range_ (GetInstanceUsageRange | Unset):
+        metrics_only (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -144,6 +152,7 @@ def sync(
         instance_id=instance_id,
         client=client,
         range_=range_,
+        metrics_only=metrics_only,
     ).parsed
 
 
@@ -152,12 +161,14 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     range_: GetInstanceUsageRange | Unset = UNSET,
+    metrics_only: bool | Unset = UNSET,
 ) -> Response[ErrorResponse | InstanceUsageResponse | str]:
     """Get an inference instance usage and cost breakdown
 
     Args:
         instance_id (str):
         range_ (GetInstanceUsageRange | Unset):
+        metrics_only (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -170,6 +181,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         instance_id=instance_id,
         range_=range_,
+        metrics_only=metrics_only,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -182,12 +194,14 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     range_: GetInstanceUsageRange | Unset = UNSET,
+    metrics_only: bool | Unset = UNSET,
 ) -> ErrorResponse | InstanceUsageResponse | str | None:
     """Get an inference instance usage and cost breakdown
 
     Args:
         instance_id (str):
         range_ (GetInstanceUsageRange | Unset):
+        metrics_only (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -202,5 +216,6 @@ async def asyncio(
             instance_id=instance_id,
             client=client,
             range_=range_,
+            metrics_only=metrics_only,
         )
     ).parsed
