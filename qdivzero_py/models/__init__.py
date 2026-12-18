@@ -239,6 +239,10 @@ from .preview_instance_update_request import PreviewInstanceUpdateRequest
 from .pricing_service import PricingService
 from .pricing_status import PricingStatus
 from .protocol_context_management import ProtocolContextManagement
+from .public_ai_credit_pricing_gpu import PublicAICreditPricingGPU
+from .public_ai_credit_pricing_model import PublicAICreditPricingModel
+from .public_ai_credit_pricing_response import PublicAICreditPricingResponse
+from .public_ai_credit_pricing_service import PublicAICreditPricingService
 from .public_endpoint_price_response import PublicEndpointPriceResponse
 from .public_endpoint_response import PublicEndpointResponse
 from .public_endpoints_response import PublicEndpointsResponse
@@ -599,6 +603,10 @@ __all__ = (
     "PricingService",
     "PricingStatus",
     "ProtocolContextManagement",
+    "PublicAICreditPricingGPU",
+    "PublicAICreditPricingModel",
+    "PublicAICreditPricingResponse",
+    "PublicAICreditPricingService",
     "PublicEndpointPriceResponse",
     "PublicEndpointResponse",
     "PublicEndpointsResponse",
