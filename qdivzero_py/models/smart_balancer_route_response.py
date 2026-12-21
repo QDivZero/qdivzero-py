@@ -19,6 +19,8 @@ T = TypeVar("T", bound="SmartBalancerRouteResponse")
 class SmartBalancerRouteResponse:
     """
     Attributes:
+        api_key_percent (int | Unset): Percentage of API keys assigned before priority routing. Enabled routes can
+            reserve up to 100% in total. Unavailable for intent classification.
         created_at (str | Unset):
         destination (SmartBalancerRouteDestinationResponse | Unset):
         enabled (bool | Unset):
@@ -30,6 +32,7 @@ class SmartBalancerRouteResponse:
         updated_at (str | Unset):
     """
 
+    api_key_percent: int | Unset = UNSET
     created_at: str | Unset = UNSET
     destination: SmartBalancerRouteDestinationResponse | Unset = UNSET
     enabled: bool | Unset = UNSET
@@ -42,6 +45,8 @@ class SmartBalancerRouteResponse:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        api_key_percent = self.api_key_percent
+
         created_at = self.created_at
 
         destination: dict[str, Any] | Unset = UNSET
@@ -65,6 +70,8 @@ class SmartBalancerRouteResponse:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if api_key_percent is not UNSET:
+            field_dict["api_key_percent"] = api_key_percent
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
         if destination is not UNSET:
@@ -91,6 +98,8 @@ class SmartBalancerRouteResponse:
         from ..models.smart_balancer_route_destination_response import SmartBalancerRouteDestinationResponse
 
         d = dict(src_dict)
+        api_key_percent = d.pop("api_key_percent", UNSET)
+
         created_at = d.pop("created_at", UNSET)
 
         _destination = d.pop("destination", UNSET)
@@ -115,6 +124,7 @@ class SmartBalancerRouteResponse:
         updated_at = d.pop("updated_at", UNSET)
 
         smart_balancer_route_response = cls(
+            api_key_percent=api_key_percent,
             created_at=created_at,
             destination=destination,
             enabled=enabled,

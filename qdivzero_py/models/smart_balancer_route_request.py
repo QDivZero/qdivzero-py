@@ -19,6 +19,8 @@ T = TypeVar("T", bound="SmartBalancerRouteRequest")
 class SmartBalancerRouteRequest:
     """
     Attributes:
+        api_key_percent (int | Unset): Percentage of API keys assigned before priority routing. Enabled routes can
+            reserve up to 100% in total. Unavailable for intent classification.
         destination (SmartBalancerRouteDestinationRequest | Unset):
         enabled (bool | Unset):
         intent (str | Unset):
@@ -27,6 +29,7 @@ class SmartBalancerRouteRequest:
         priority (int | Unset):
     """
 
+    api_key_percent: int | Unset = UNSET
     destination: SmartBalancerRouteDestinationRequest | Unset = UNSET
     enabled: bool | Unset = UNSET
     intent: str | Unset = UNSET
@@ -36,6 +39,8 @@ class SmartBalancerRouteRequest:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        api_key_percent = self.api_key_percent
+
         destination: dict[str, Any] | Unset = UNSET
         if not isinstance(self.destination, Unset):
             destination = self.destination.to_dict()
@@ -53,6 +58,8 @@ class SmartBalancerRouteRequest:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if api_key_percent is not UNSET:
+            field_dict["api_key_percent"] = api_key_percent
         if destination is not UNSET:
             field_dict["destination"] = destination
         if enabled is not UNSET:
@@ -73,6 +80,8 @@ class SmartBalancerRouteRequest:
         from ..models.smart_balancer_route_destination_request import SmartBalancerRouteDestinationRequest
 
         d = dict(src_dict)
+        api_key_percent = d.pop("api_key_percent", UNSET)
+
         _destination = d.pop("destination", UNSET)
         destination: SmartBalancerRouteDestinationRequest | Unset
         if isinstance(_destination, Unset):
@@ -91,6 +100,7 @@ class SmartBalancerRouteRequest:
         priority = d.pop("priority", UNSET)
 
         smart_balancer_route_request = cls(
+            api_key_percent=api_key_percent,
             destination=destination,
             enabled=enabled,
             intent=intent,
