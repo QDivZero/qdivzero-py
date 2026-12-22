@@ -22,6 +22,7 @@ class ChatRequestEnvelope:
     """
     Attributes:
         firewall (str | Unset):
+        max_completion_tokens (int | Unset): Upper limit on output tokens. Must match max_tokens when both are supplied.
         max_tokens (int | Unset):
         messages (list[ChatMessageEnvelope] | Unset):
         modalities (list[str] | Unset):
@@ -35,6 +36,7 @@ class ChatRequestEnvelope:
     """
 
     firewall: str | Unset = UNSET
+    max_completion_tokens: int | Unset = UNSET
     max_tokens: int | Unset = UNSET
     messages: list[ChatMessageEnvelope] | Unset = UNSET
     modalities: list[str] | Unset = UNSET
@@ -49,6 +51,8 @@ class ChatRequestEnvelope:
 
     def to_dict(self) -> dict[str, Any]:
         firewall = self.firewall
+
+        max_completion_tokens = self.max_completion_tokens
 
         max_tokens = self.max_tokens
 
@@ -89,6 +93,8 @@ class ChatRequestEnvelope:
         field_dict.update({})
         if firewall is not UNSET:
             field_dict["firewall"] = firewall
+        if max_completion_tokens is not UNSET:
+            field_dict["max_completion_tokens"] = max_completion_tokens
         if max_tokens is not UNSET:
             field_dict["max_tokens"] = max_tokens
         if messages is not UNSET:
@@ -120,6 +126,8 @@ class ChatRequestEnvelope:
 
         d = dict(src_dict)
         firewall = d.pop("firewall", UNSET)
+
+        max_completion_tokens = d.pop("max_completion_tokens", UNSET)
 
         max_tokens = d.pop("max_tokens", UNSET)
 
@@ -162,6 +170,7 @@ class ChatRequestEnvelope:
 
         chat_request_envelope = cls(
             firewall=firewall,
+            max_completion_tokens=max_completion_tokens,
             max_tokens=max_tokens,
             messages=messages,
             modalities=modalities,
