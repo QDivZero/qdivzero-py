@@ -16,17 +16,25 @@ class StartupProgress:
     """
     Attributes:
         phase (str | Unset):
+        previous_failure_at (str | Unset):
+        previous_failure_reason (str | Unset):
         source (str | Unset):
         updated_at (str | Unset):
     """
 
     phase: str | Unset = UNSET
+    previous_failure_at: str | Unset = UNSET
+    previous_failure_reason: str | Unset = UNSET
     source: str | Unset = UNSET
     updated_at: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         phase = self.phase
+
+        previous_failure_at = self.previous_failure_at
+
+        previous_failure_reason = self.previous_failure_reason
 
         source = self.source
 
@@ -37,6 +45,10 @@ class StartupProgress:
         field_dict.update({})
         if phase is not UNSET:
             field_dict["phase"] = phase
+        if previous_failure_at is not UNSET:
+            field_dict["previous_failure_at"] = previous_failure_at
+        if previous_failure_reason is not UNSET:
+            field_dict["previous_failure_reason"] = previous_failure_reason
         if source is not UNSET:
             field_dict["source"] = source
         if updated_at is not UNSET:
@@ -49,12 +61,18 @@ class StartupProgress:
         d = dict(src_dict)
         phase = d.pop("phase", UNSET)
 
+        previous_failure_at = d.pop("previous_failure_at", UNSET)
+
+        previous_failure_reason = d.pop("previous_failure_reason", UNSET)
+
         source = d.pop("source", UNSET)
 
         updated_at = d.pop("updated_at", UNSET)
 
         startup_progress = cls(
             phase=phase,
+            previous_failure_at=previous_failure_at,
+            previous_failure_reason=previous_failure_reason,
             source=source,
             updated_at=updated_at,
         )
